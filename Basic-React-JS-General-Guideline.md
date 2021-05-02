@@ -1,5 +1,13 @@
 # Framework Guideline
 
+## Table Of Content
+- [ข้อมูลทั่วไป](#General Info)
+- [การใช้ Component Library](## Using Component Library)
+- [Class Component and Functional Component](## Class Component and Functional Component)
+- [โครงสร้างในแต่ละไฟล์](## Inside File Structure)
+- [การวางไฟล์ใน Directory](## Directory Structure)
+- [การลง Library](## Using Library)
+
 ## General Info
 - นามสกุลไฟล์จะเป็น `.js` หรือ `.jsx`
 - ใช้หน้า `App.js` หรือ `App.jsx` เป็นหน้าหลักของระบบนะ จะ Import พวก CSS Library ต่าง ๆ ทำหน้านี้ได้เลย
@@ -19,7 +27,8 @@
 ## Class Component and Functional Component
 เขียนแบบ Functional Component หรือ แบบ Hook นะ ก็คือ React จะมีการเขียนอยู่ 2 รูปแบบคือ
 
-### Class Component เป็นการเขียนแบบ Object Oriented ประมาณว่า
+### Class Component 
+เป็นการเขียนแบบ Object Oriented ประมาณว่า
 
   ```
   class DangerButton extends Component {
@@ -31,7 +40,8 @@
   export default DangerButton;
   ```
 
-### Functional Component หรือ State Hook เป็นตัวใหม่ของ React อยากให้ใช้ตัวนี้นะ Reference ของตัวนี้ [React Official Document](https://reactjs.org/docs/hooks-state.html)
+### Functional Component 
+หรือ State Hook เป็นตัวใหม่ของ React อยากให้ใช้ตัวนี้นะ Reference ของตัวนี้ [React Official Document](https://reactjs.org/docs/hooks-state.html)
 
   ```
   function DangerButton(){
