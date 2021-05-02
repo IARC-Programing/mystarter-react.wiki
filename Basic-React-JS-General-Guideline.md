@@ -1,12 +1,12 @@
 # Framework Guideline
 
 ## Table Of Content
-- [ข้อมูลทั่วไป](#General Info)
-- [การใช้ Component Library](## Using Component Library)
-- [Class Component and Functional Component](## Class Component and Functional Component)
-- [โครงสร้างในแต่ละไฟล์](## Inside File Structure)
-- [การวางไฟล์ใน Directory](## Directory Structure)
-- [การลง Library](## Using Library)
+- [ข้อมูลทั่วไป](#General-Info)
+- [การใช้ Component Library](#Using-Component-Library)
+- [Class Component and Functional Component](#Class-Component-and-Functional-Component)
+- [โครงสร้างในแต่ละไฟล์](#Inside-File-Structure)
+- [การวางไฟล์ใน Directory](#Directory-Structure)
+- [การลง Library](#Using-Library)
 
 ## General Info
 - นามสกุลไฟล์จะเป็น `.js` หรือ `.jsx`
