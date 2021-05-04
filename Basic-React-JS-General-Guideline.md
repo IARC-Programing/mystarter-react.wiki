@@ -1,4 +1,3 @@
-# Framework Guideline
 
 ## Table Of Content
 - [ข้อมูลทั่วไป](#General-Info)
