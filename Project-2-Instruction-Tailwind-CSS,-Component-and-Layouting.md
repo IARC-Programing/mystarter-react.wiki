@@ -1,4 +1,6 @@
-# Tailwind CSS Using
+โปรเจกต์ที่ 2 นี้จะแบ่งเป็น 3 ส่วนคือการใช้ Tailwind CSS การใช้ Component, UI Library และการออกแบบ Layout หน้าเว็บ
+
+# 2.1 Tailwind CSS Using
 
 
 ทดลองใช้ React JS กับ Tailwind CSS ซึ่งเป็น CSS Library ที่มีความ Utility สูงมาก เราสามารถใช้ Tailwind CSS แทนการเขียน CSS ลงในไฟล์ได้เลย
@@ -61,5 +63,15 @@
 
 ลองติดตั้ง IntellSense for CSS class names in HTML จะช่วยเป็น autocomplete class ต่าง ๆ จาก CSS ที่เราติดตั้ง และลองติดตั้ง Tailwind CSS IntelliSense จะเป็นการ Preview การใช้งานพวกสีต่างๆ และช่วยการเขียนของ Tailwind CSS
 
-## ลองหา Component มาใช้
+## ลองหา Component Example มาใช้
 มีหลายแห่งที่ให้ Tailwind Component แบบ copy มาใช้ได้ เช่น [Tailwind Components](https://tailwindcomponents.com/), [Tailgrid](https://tailgrids.com/), [Tailwind Element](https://tailwind-elements.com/) และอื่นๆ อีกมากมาย
+
+# 2.2 UI Components
+ถึงแม้ว่า Tailwind CSS จะมีการทำงานที่ให้อิสระเสรี และมีคนออกแบบ UI Component ให้เราสามารถนำโค้ดของเขามาใช้ได้มากอยู่พอสมควร แต่ว่าในการทำงานหากเราไม่มีเวลามากพอที่จะพัฒนา Component ที่ครบ หรือพร้อมใช้งาน อีกทางเลือกหนึ่งคือการใช้ UI Component Library ต่างไว้อย่างครบถ้วน แม้อาจจะเสีย Performance ไปบ้าง แต่ก็น้อยมากๆ ถ้าหากเทียบกับเวลาในการพัฒนา UI Components ที่เป็นที่นิยมหลัก ๆ และมี component ค่อนข้างเยอะและครบ เช่น [MUI](https://mui.com) จะมีทั้ง Material UI, MUI Based และ Joy UI, [AntD](https://ant.design/docs/react), [Mantine](https://mantine.dev/) แต่พวกนี้อาจจะมีความซับซ้อนบ้าง และยังมี UI Library อื่น ๆ ที่อาจจะไม่ได้ครบแบบนี้ แต่เขียนง่ายลงมา และเหมาะกับระบบเล็กๆ เช่น [Chakra UI](https://chakra-ui.com/), [Reactstrap](https://reactstrap.github.io/?path=/story/home-installation--page), [Evergreen UI](https://evergreen.segment.com/) และอื่นๆ อีกมากมาย
+
+## Useful Library
+- [MUI](https://mui.com/)
+- [Mantine](https://mantine.dev/)
+- [AntD](https://ant.design/docs/react/introduce/)
+- [Useful Resource from Resource.fyi](https://resource.fyi/category/ui-libraries)
+- [Awesome React Component](https://github.com/brillout/awesome-react-components)
