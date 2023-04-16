@@ -28,6 +28,10 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Information
 
 - [Install Guide from Official Doc](https://tailwindcss.com/docs/guides/create-react-app)
+- [MUI](https://mui.com/)
+- [Mantine](https://mantine.dev/)
+- [AntD](https://ant.design/docs/react/introduce/)
+- [Useful Resource from Resource.fyi](https://resource.fyi/category/ui-libraries)
 
 ## Project 3 useState and useEffect
 
