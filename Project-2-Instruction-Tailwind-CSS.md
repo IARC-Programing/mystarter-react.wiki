@@ -4,7 +4,11 @@
 ทดลองใช้ React JS กับ Tailwind CSS ซึ่งเป็น CSS Library ที่มีความ Utility สูงมาก เราสามารถใช้ Tailwind CSS แทนการเขียน CSS ลงในไฟล์ได้เลย
 
 1. นำโปรเจกต์ที่ทำในครั้งแรกมา จากนั้นเปิดคู่กับ [Official Document ของ Tailwind CSS](https://tailwindcss.com/docs/installation/framework-guides)
-   เข้าไปหาการ Setting ของ Framework Guild แล้วไปที่ Create React App
+   เข้าไปหาการ Setting ของ Framework Guild แล้วไปที่ Create React App โดยปกติจะเป็น
+   ```shell
+     npm install -D tailwindcss
+     npx tailwindcss init
+   ```
 
 2. ลบ Bootstrap ออกโดยการพิมพ์ `npm remove bootstrap` และลบการ import bootstrap css ที่มีการ import เข้ามาด้วย
 
