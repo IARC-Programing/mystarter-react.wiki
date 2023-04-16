@@ -8,4 +8,4 @@
 - [Components and Props](https://github.com/IARC-Programing/mystarter-react/wiki/Components-and-Props)
 
 ### Project 2 Tailwind CSS, Component and Layouting
-- [Project 2 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-2-Instruction-Tailwind-CSS)
+- [Project 2 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-2-Instruction-Tailwind-CSS,-Component-and-Layouting)
