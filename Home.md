@@ -16,7 +16,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - [เริ่มเขียน JavaScript](https://github.com/IARC-Programing/mystarter-react/wiki/JavaScript-General-Guildline)
 - [เริ่มเขียน React เบื้องต้น](https://github.com/IARC-Programing/mystarter-react/wiki/Basic-React-JS-General-Guideline)
 
-## Project 2 using Tailwind CSS and layouting
+## Project 2 using Tailwind CSS, Component and Layouting
 
 ติดตั้ง Tailwind CSS การเรียกใช้ การเขียน การวาง Layout และการหา Component Library อื่น ๆ มาช่วย
 
