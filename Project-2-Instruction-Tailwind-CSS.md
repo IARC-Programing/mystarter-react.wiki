@@ -22,6 +22,10 @@
 ```jsx
    <button classname="text-base p-2 font-bold bg-green-500 rounded-sm">Start</button>
 ```
+  สภาพหลังจากลง Tailwind CSS ใหม่ๆ โดยไม่ได้แก้โค้ดอะไรเพิ่ม
+![image](https://user-images.githubusercontent.com/32357242/232324136-0c2a698c-8584-4753-85be-d9a5af771c84.png)
+  สภาพโปรแกรมหลังจากลองใส่ classname ลงไปบางส่วน
+![image](https://user-images.githubusercontent.com/32357242/232324329-5ac1f6c8-7c91-4c62-8e6a-2d9c4b751c5f.png)
 
 ## ตัวอย่างเคสเปรียบเทียบ
 
@@ -56,3 +60,6 @@
 ## ติดตั้ง Extension
 
 ลองติดตั้ง IntellSense for CSS class names in HTML จะช่วยเป็น autocomplete class ต่าง ๆ จาก CSS ที่เราติดตั้ง และลองติดตั้ง Tailwind CSS IntelliSense จะเป็นการ Preview การใช้งานพวกสีต่างๆ และช่วยการเขียนของ Tailwind CSS
+
+## ลองหา Component มาใช้
+มีหลายแห่งที่ให้ Tailwind Component แบบ copy มาใช้ได้ เช่น [Tailwind Components](https://tailwindcomponents.com/), [Tailgrid](https://tailgrids.com/), [Tailwind Element](https://tailwind-elements.com/) และอื่นๆ อีกมากมาย
