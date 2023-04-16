@@ -67,7 +67,11 @@
 มีหลายแห่งที่ให้ Tailwind Component แบบ copy มาใช้ได้ เช่น [Tailwind Components](https://tailwindcomponents.com/), [Tailgrid](https://tailgrids.com/), [Tailwind Element](https://tailwind-elements.com/) และอื่นๆ อีกมากมาย
 
 # 2.2 UI Components
-ถึงแม้ว่า Tailwind CSS จะมีการทำงานที่ให้อิสระเสรี และมีคนออกแบบ UI Component ให้เราสามารถนำโค้ดของเขามาใช้ได้มากอยู่พอสมควร แต่ว่าในการทำงานหากเราไม่มีเวลามากพอที่จะพัฒนา Component ที่ครบ หรือพร้อมใช้งาน อีกทางเลือกหนึ่งคือการใช้ UI Component Library ต่างไว้อย่างครบถ้วน แม้อาจจะเสีย Performance ไปบ้าง แต่ก็น้อยมากๆ ถ้าหากเทียบกับเวลาในการพัฒนา UI Components ที่เป็นที่นิยมหลัก ๆ และมี component ค่อนข้างเยอะและครบ เช่น [MUI](https://mui.com) จะมีทั้ง Material UI, MUI Based และ Joy UI, [AntD](https://ant.design/docs/react), [Mantine](https://mantine.dev/) แต่พวกนี้อาจจะมีความซับซ้อนบ้าง และยังมี UI Library อื่น ๆ ที่อาจจะไม่ได้ครบแบบนี้ แต่เขียนง่ายลงมา และเหมาะกับระบบเล็กๆ เช่น [Chakra UI](https://chakra-ui.com/), [Reactstrap](https://reactstrap.github.io/?path=/story/home-installation--page), [Evergreen UI](https://evergreen.segment.com/) และอื่นๆ อีกมากมาย
+ถึงแม้ว่า Tailwind CSS จะมีการทำงานที่ให้อิสระเสรี และมีคนออกแบบ UI Component ให้เราสามารถนำโค้ดของเขามาใช้ได้มากอยู่พอสมควร แต่ว่าในการทำงานหากเราไม่มีเวลามากพอที่จะพัฒนา Component ที่ครบ หรือพร้อมใช้งาน อีกทางเลือกหนึ่งคือการใช้ UI Component Library ต่างไว้อย่างครบถ้วน แม้อาจจะเสีย Performance ไปบ้าง แต่ก็น้อยมากๆ ถ้าหากเทียบกับเวลาในการพัฒนา
+
+UI Components ที่เป็นที่นิยมหลัก ๆ และมี component ค่อนข้างเยอะและครบ เช่น [MUI](https://mui.com) จะมีทั้ง Material UI, MUI Based และ Joy UI, [AntD](https://ant.design/docs/react), [Mantine](https://mantine.dev/) แต่พวกนี้อาจจะมีความซับซ้อนบ้าง และยังมี UI Library อื่น ๆ ที่อาจจะไม่ได้ครบแบบนี้ แต่เขียนง่ายลงมา และเหมาะกับระบบเล็กๆ เช่น [Chakra UI](https://chakra-ui.com/), [Reactstrap](https://reactstrap.github.io/?path=/story/home-installation--page), [Evergreen UI](https://evergreen.segment.com/)  หรือ Official ของ Tailwind เลยคือ [Headless UI](https://headlessui.com/)และอื่นๆ อีกมากมาย
+
+UI หลักๆ ที่ศูนย์วิจัยใช้ในตอนนี้คือ MUI และ Chakra UI
 
 ## Useful Library
 - [MUI](https://mui.com/)
@@ -75,3 +79,4 @@
 - [AntD](https://ant.design/docs/react/introduce/)
 - [Useful Resource from Resource.fyi](https://resource.fyi/category/ui-libraries)
 - [Awesome React Component](https://github.com/brillout/awesome-react-components)
+- [Headless UI](https://headlessui.com/)
