@@ -8,7 +8,8 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ### Instruction and Code
 
-- ในโฟลเดอร์ [01-faimiliar-with-react](01-familar-with-react) มีคำแนะนำอยู่ในไฟล์ Readme
+- Instruction:  [Project-1-Familiar-With-React-Instruction](Project-1-Familiar-With-React-Instruction)
+- Code ตัวอย่าง: ในโฟลเดอร์ [01-faimiliar-with-react](https://github.com/IARC-Programing/mystarter-react/01-familar-with-react) 
 
 ### Information
 
@@ -21,7 +22,8 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ### Instruction and Code
 
-- ในโฟลเดอร์ [02-tailwind-install](02-tailwind-install) มีคำแนะนำอยู่ในไฟล์ Readme
+- Instruction: [Project-2-Instruction-Tailwind-CSS](Project-2-Instruction-Tailwind-CSS)
+- Code ตัวอย่าง: ในโฟลเดอร์ [02-tailwind](https://github.com/IARC-Programing/mystarter-react/02-tailwind) 
 
 ### Information
 
