@@ -1,4 +1,5 @@
 ### General
+- [Home](https://github.com/IARC-Programing/mystarter-react/wiki)
 - [JavaScript General](https://github.com/IARC-Programing/mystarter-react/wiki/Basic-React-JS-General-Guideline)
 - [React General](https://github.com/IARC-Programing/mystarter-react/wiki/Basic-React-JS-General-Guideline)
 
