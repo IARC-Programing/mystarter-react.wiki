@@ -80,3 +80,57 @@ UI หลักๆ ที่ศูนย์วิจัยใช้ในตอ�
 - [Useful Resource from Resource.fyi](https://resource.fyi/category/ui-libraries)
 - [Awesome React Component](https://github.com/brillout/awesome-react-components)
 - [Headless UI](https://headlessui.com/)
+
+7. ทดลองลง UI Library ตัวใดตัวหนึ่ง ในตัวอย่างนี้จะใช้ JoyUI ซึงเป็นเจ้าของเดียวกันกับ MUI หลักการเขียนเป็นหลักเดียวกัน เข้าไปลง package โดยการ npm install หรือ yarn add ตาม document ของ package นั้น ๆ โดยอย่าลืม `--save` เพื่อให้มันบันทึก package ที่ใช้ ลงใน `package.json` ซึ่งพวก Component Library ใหญ่ๆ บางตัว เช่น MUI,JoyUI, Chakra UI, AntD จะมีการให้เราใส่เป็น Provider และ Customize theme ครอบลงไปได้
+
+ตัวอย่างการทำ Theme Customization
+- สร้างไฟล์ `theme.js` หรือชื่ออื่นๆ ก็ได้ โดยเป็น template ตามที่ document กำหนด สำหรับ MUI, JoyUI ที่ใช้จะเป็นดังนี้
+```jx
+import { extendTheme } from '@mui/joy/styles';
+
+const theme = extendTheme({
+  colorSchemes: {
+    dark: {
+      palette: {
+        primary: {
+          50: '#C0CCD9',
+          100: '#A5B8CF',
+          200: '#6A96CA',
+          300: '#4886D0',
+          400: '#2178DD',
+          500: '#096BDE',
+          600: '#1B62B5',
+          700: '#265995',
+          800: '#2F4968',
+          900: '#2F3C4C',
+        },
+      },
+    },
+  },
+});
+
+export default theme;
+```
+- จากนั้นใน `index.js` ทำการ import Provider เข้าไป ถ้าเป็นของ MUI,JoyUI จะทำโดย import จาก `@mui/material/style` หรือ `@mui/joy/style` ได้เลย แล้วเอามันมาครอบส่วน Content ของเราเอาไว้ จากนั้น Content ของเราทั้งหมดจะถูก Overider โดย config ที่เราเขียนเข้าไป ไม่ว่าจะเป็นสี ฟอนต์ ขนาด หรืออื่นๆ เราสามารถใส่ได้หมดเลย 
+สิ่งที่เพิ่มขึ้นมาใน index
+```js
+import React from "react";
+import ReactDOM from "react-dom";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
+import "./index.css";
+
+import { ThemeProvider } from "@mui/joy/styles";
+import theme from "./theme";
+
+ReactDOM.render(
+  <React.StrictMode>
+    <ThemeProvider theme={theme}>
+      <App />
+    </ThemeProvider>
+  </React.StrictMode>,
+  document.getElementById("root")
+);
+
+reportWebVitals();
+```
