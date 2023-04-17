@@ -9,3 +9,6 @@
 
 ### Project 2 Tailwind CSS, Component and Layouting
 - [Project 2 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-2-Instruction-Tailwind-CSS,-Component-and-Layouting)
+
+### Project 3 useState, useEffect, React Hook and API Call
+- [Project 3 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-3-Instruction-HookAndAPI)
