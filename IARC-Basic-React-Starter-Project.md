@@ -1,5 +1,3 @@
-# IARC Basic React Starter Project
-
 Open Intelligent Automation Research Center's Basic React Starter Project. This is just a lab not a good document follow great documents at [Create React App](https://create-react-app.dev)
 
 ## Project 1 Familiar with React
