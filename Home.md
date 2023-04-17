@@ -40,6 +40,15 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - Instruction: [Project-3-Instruction-HookAndAPI](Project-3-Instruction-HookAndAPI)
 - Code ตัวอย่าง: ในโฟลเดอร์ [03-hook](https://github.com/IARC-Programing/mystarter-react/03-hook) 
 
+### Information
+
+- [Introducing to Hook Official Doc](https://reactjs.org/docs/hooks-intro.html)
+- [React Hooks คืออะไร มาลองหัดใช้กันดีกว่า / Devahoy](https://devahoy.com/blog/2018/11/introduction-to-react-hooks)
+- [useState และ useEffect ใน React / NeeMeOn Medium](https://medium.com/tencent-thailand/usestate-%E0%B9%81%E0%B8%A5%E0%B8%B0-useeffect%E0%B9%83%E0%B8%99-react-193c825584a1)
+- [Axios](https://github.com/axios/axios)
+- [Node Package Manager / NPM](https://www.npmjs.com/)
+- [Starwar API](https://swapi.dev/)
+
 ## Project 5 Routing with React Router
 
 ### Instruction and Code
