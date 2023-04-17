@@ -104,25 +104,70 @@ useEffect(() => {
 ```
 8. เพื่อความปลอดภัย กรณีที่ข้อมูลมันไม่ได้มาตามเงื่อนไขนี้ มันอาจจะ Error ได้ เช่น ถ้ามันไม่มี res.data การเอามา .result ต่อ มันจะทำให้เกิด .result of undefine ซึ่งจะทำให้ Error เราจะทำ Optional Chaining หรือใส่ ? ไว้ หลังแต่ละตัวแปรก่อนการจุด เพื่อบอกมันว่า ถ้ามันมีค่ามันถึงจะหาต่อ ถ้าไม่มีก็ไม่ต้องทำการ dot ต่อแล้ว `res.data.results` จะเปลี่ยนเป็น `res?.data?.results`
 
-
-- ลองเก็บค่า basedURL ลงใน env ของ Frontend (สร้างเป็น .env ขึ้นมาบน Project Root) เช่นเก็บค่า `https://swapi.dev/api/` ไว้บน .env โดยมันจะต้องตั้งชื่อมีคำนำหน้าว่า REACT_APP เช่น `REACT_APP_API_URL=https://swapi.dev/api/` แล้วลองใช้ค่าจาก Environment Variable เช่น เรียกออกมาโดยการใช้ `process.env.REACT_APP_API_URL` แล้วมาต่อ String หรือ เอามาทำเป็น
-- ลองทำ Error Handling ในการเรียก API เช่น การมี catch ต่อหลัง then หรือ การทำ async, await
+9. ลองทำ Error Handling ในการเรียก Asynchronous Function แบบ try catch กับ async await ซึ่งถ้าถูกต้องมันจะให้ผลออกมาเหมือนกัน
 
   ```jsx
   useEffect(() => {
     const getData = async () => {
       try {
-        const response = await axios.get("https://swapi.dev/api/people/1/");
-        setData(response.data);
+        const response = await axios.get("https://swapi.dev/api/people/");
+        setData(res?.data?.results);
       } catch (err) {
         console.error(err.message);
       }
     };
   }, []);
   ```
+10. ลองทำการ Map ข้อมูลที่อยู้ใน State ออกมาแสดงใน UI ให้กับผู้ใช้ โดยใช้ `.map` ซึ่งเป็นหนึ่งในฟังก์ชันพื้นฐานของ JavaScript
+```
+<div className='text-xl mx-4 my-2'>People in Starwar</div>
+        <div className='mx-4'>
+          {starWarPeople?.map((eachPeople, index) => (
+            <Card key={index} className='my-2'>
+              <CardContent>
+                <div className='flex'>
+                  <div className='w-1/3'></div>
+                  <div className='w-2/3'>
+                    <li>Name: {eachPeople?.name}</li>
+                    <li>Height: {eachPeople?.height}</li>
+                    <li>Mass: {eachPeople?.mass}</li>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+```
+ตัวอย่าง
+![image](https://user-images.githubusercontent.com/32357242/232544444-70369542-3023-4c96-8ee5-dd9246867da9.png)
 
-- ปัญหาที่อาจจะเกิดขึ้นคือเรื่องของ CORS
-- ลองหา Library ต่างๆ ที่ช่วยให้การทำงานสะดวกขึ้น เช่น `lodash` หรืออื่นๆ ตามความต้องการใน npm
+11. ลองหา Library ต่างๆ ที่ช่วยให้การทำงานสะดวกขึ้น เช่น `lodash` หรืออื่นๆ ตามความต้องการใน npm 
+
+ตัวอย่างการใช้ lodash ในการ map
+```
+import _ from 'lodash';
+
+function App(){
+...
+return (<div>
+...
+ {_.map(starWarPeople, (eachPeople, index) => (
+            <Card key={index} className='my-2'>
+              <CardContent>
+                <div className='flex'>
+                  <div className='w-1/3'></div>
+                  <div className='w-2/3'>
+                    <li>Name: {eachPeople?.name}</li>
+                    <li>Height: {eachPeople?.height}</li>
+                    <li>Mass: {eachPeople?.mass}</li>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+</div>)
+}
+```
 
 ### Information
 
