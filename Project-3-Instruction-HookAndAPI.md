@@ -120,7 +120,6 @@ useEffect(() => {
   ```
 10. ลองทำการ Map ข้อมูลที่อยู้ใน State ออกมาแสดงใน UI ให้กับผู้ใช้ โดยใช้ `.map` ซึ่งเป็นหนึ่งในฟังก์ชันพื้นฐานของ JavaScript
 ```jsx
-<div className='text-xl mx-4 my-2'>People in Starwar</div>
         <div className='mx-4'>
           {starWarPeople?.map((eachPeople, index) => (
             <Card key={index} className='my-2'>
