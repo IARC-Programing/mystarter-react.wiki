@@ -1,4 +1,4 @@
-# React Hook with useState and useEffect
+# 3.1 React Hook with useState and useEffect
 React Hook หรือ React Functional Component เป็นอีกหนึ่งวิธีการเขียน React นอกจาก Class Component คือการมองมันเป็นฟังก์ชัน และมี Return ออกมาเป็น HTML หรือ JSX Component
 
 1. ลองศึกษาการทำ React Hook ในด้านการใช้ useStage กับ useEffect โดยสามารถหาแหล่งเรียนรู้ได้ทั่วไป
@@ -55,20 +55,55 @@ import React, {useState,useEffect} from "react";
 - [React Hooks คืออะไร มาลองหัดใช้กันดีกว่า / Devahoy](https://devahoy.com/blog/2018/11/introduction-to-react-hooks)
 - [useState และ useEffect ใน React / NeeMeOn Medium](https://medium.com/tencent-thailand/usestate-%E0%B9%81%E0%B8%A5%E0%B8%B0-useeffect%E0%B9%83%E0%B8%99-react-193c825584a1)
 
-# Call APIs
+# 3.2 Call APIs
+React เป็น JavaScript ในแบบ Client-Side Rendering ปกติตัวของ React ดีไซด์มาเพื่อเขียนเป็น User Interface หรือ Frontend อย่างเดียว แต่อย่างไรก็ดี ก็มีการพัฒนาเป็น Framework สำหรับทำให้ React เป็น Full Stack ได้ เช่น Next.js หรืออื่น ๆ แต่ในส่วนนี้ เราจะทำ Application ที่จะให้ React เป็นแค่ Frontnend เพื่อ Performance ที่ดีกว่า แล้วเราให้มันคุยกับ Backend โดยใช้ API
 
-- ลองตรวจเช็คความเข้าใจว่ารู้จักการใช้ npm หรือ node package manager แล้วยัง ลองลง package ที่ชื่อ **axios** ซึ่งเป็น HTTP Client สำหรับการยิง Request ต่างๆ
-- ลองใช้ axios ในการเรียก API จาก OpenAPI ต่างๆ เช่น พวก Starwar API แล้วเก็บมาไว้ใน State โดยการเรียกต้องเรียกผ่าน useEffect เพื่อไม่ให้มันทำหลายครั้ง
+โดยปกติ React หรือ JavaScript บน node.js จะสามารถเรียก API ได้โดยใช้คำสั่ง `fetch` โดยไม่ต้องลง library ใดๆ เพิ่ม แต่ว่าด้วยความที่ fetch เป็นเหมือนตัว based แบบพื้นฐานการ config หลายอย่างเพิ่มเติมแบบไม่ง่ายเท่าไหร่ จึงมี library ที่ทำเป็น out-of-box มาให้ที่นิยมใช้คือ axios
 
+5. ลองตรวจเช็คความเข้าใจว่ารู้จักการใช้ npm หรือ node package manager ซึ่งเป็น Package Manager หลักๆ ของ Node.js แล้วยัง ลองลง package ที่ชื่อ **axios** ซึ่งเป็น HTTP Client สำหรับการยิง Request ต่างๆ (ลงด้วย `npm install axios --save`)
+
+6. ลองใช้ axios ในการเรียก API จาก OpenAPI อย่าง Starwar API แล้วเก็บมาไว้ใน State โดยการเรียกต้องเรียกผ่าน useEffect เพื่อไม่ให้มันทำหลายครั้ง โดยใน axios ถ้าลองเปรียบเทียบจากใน doc Response ที่ได้จาก api จะอยู่ใน field ของ data ดังนั้นเมื่อเราได้ response ออกมา เราจะต้้องมา .data อีกครั้ง 
+
+ในตัวอย่างจะลองยิงไปที่ api people ใน starwar API
   ```jsx
-  const [data, setData] = useState();
+  const [starWarPeople, setStarWarPeople] = useState([]);
 
-  useEffect(() => {
-    axios.get("https://swapi.dev/api/people/1/").then((response) => {
-      setData(response.data);
-    });
+   useEffect(() => {
+    axios
+      .get("https://swapi.dev/api/people/")
+      .then((res) => {
+        setStarWarPeople(res.data);
+        console.log("People ", res.data);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+
+    return () => {};
   }, []);
   ```
+![image](https://user-images.githubusercontent.com/32357242/232536928-2e35f130-ab7c-4979-8f29-e34ff156bce0.png)
+
+> การดำเนินการกับข้อมูลที่มีการดึงมาจาก I/O เช่นพวก API นี้มีหลายวิธี วิธีที่เราใช้ข้างบนเป็นวิธีแบบ Promise คือ เราจะมองว่าเราจะได้ Object ทีั่ไม่สมบูรณ์มามี Type เป็น Promise คือสัญญาว่าจะมี แต่ยังไม่มี เมื่อข้อมูลมาครบ มันจะเรียกไปที่ `then(()=>{})` ถ้า error จะไปที่ `.catch(error=>{})` และท้ายที่สุดจะไปที่ `.finally(()=>{})` ซึ่งเราอาจจะละไว้ก็ได้ 
+
+7. หลังจากเราลอง Log ดูแล้ว ผมว่าลักษณะของ Payload จะเป็นข้อมูลพวก count,previous,next บางส่วน ส่วนตัวข้อมูลหลักจะไปอยู่ที่ results เราจะปรับการใส่ค่าเข้าในสเตทเป็น
+```jsx
+useEffect(() => {
+    axios
+      .get("https://swapi.dev/api/people/")
+      .then((res) => {
+        setStarWarPeople(res.data.results);
+        console.log("People ", res.data.results);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+
+    return () => {};
+  }, []);
+```
+8. เพื่อความปลอดภัย กรณีที่ข้อมูลมันไม่ได้มาตามเงื่อนไขนี้ มันอาจจะ Error ได้ เช่น ถ้ามันไม่มี res.data การเอามา .result ต่อ มันจะทำให้เกิด .result of undefine ซึ่งจะทำให้ Error เราจะทำ Optional Chaining หรือใส่ ? ไว้ หลังแต่ละตัวแปรก่อนการจุด เพื่อบอกมันว่า ถ้ามันมีค่ามันถึงจะหาต่อ ถ้าไม่มีก็ไม่ต้องทำการ dot ต่อแล้ว `res.data.results` จะเปลี่ยนเป็น `res?.data?.results`
+
 
 - ลองเก็บค่า basedURL ลงใน env ของ Frontend (สร้างเป็น .env ขึ้นมาบน Project Root) เช่นเก็บค่า `https://swapi.dev/api/` ไว้บน .env โดยมันจะต้องตั้งชื่อมีคำนำหน้าว่า REACT_APP เช่น `REACT_APP_API_URL=https://swapi.dev/api/` แล้วลองใช้ค่าจาก Environment Variable เช่น เรียกออกมาโดยการใช้ `process.env.REACT_APP_API_URL` แล้วมาต่อ String หรือ เอามาทำเป็น
 - ลองทำ Error Handling ในการเรียก API เช่น การมี catch ต่อหลัง then หรือ การทำ async, await
