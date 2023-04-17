@@ -119,7 +119,7 @@ useEffect(() => {
   }, []);
   ```
 10. ลองทำการ Map ข้อมูลที่อยู้ใน State ออกมาแสดงใน UI ให้กับผู้ใช้ โดยใช้ `.map` ซึ่งเป็นหนึ่งในฟังก์ชันพื้นฐานของ JavaScript
-```
+```jsx
 <div className='text-xl mx-4 my-2'>People in Starwar</div>
         <div className='mx-4'>
           {starWarPeople?.map((eachPeople, index) => (
@@ -144,7 +144,7 @@ useEffect(() => {
 11. ลองหา Library ต่างๆ ที่ช่วยให้การทำงานสะดวกขึ้น เช่น `lodash` หรืออื่นๆ ตามความต้องการใน npm 
 
 ตัวอย่างการใช้ lodash ในการ map
-```
+```jsx
 import _ from 'lodash';
 
 function App(){
@@ -152,18 +152,18 @@ function App(){
 return (<div>
 ...
  {_.map(starWarPeople, (eachPeople, index) => (
-            <Card key={index} className='my-2'>
-              <CardContent>
-                <div className='flex'>
-                  <div className='w-1/3'></div>
-                  <div className='w-2/3'>
-                    <li>Name: {eachPeople?.name}</li>
-                    <li>Height: {eachPeople?.height}</li>
-                    <li>Mass: {eachPeople?.mass}</li>
+       <Card key={index} className='my-2'>
+         <CardContent>
+           <div className='flex'>
+               <div className='w-1/3'></div>
+                <div className='w-2/3'>
+                  <li>Name: {eachPeople?.name}</li>
+                  <li>Height: {eachPeople?.height}</li>
+                  <li>Mass: {eachPeople?.mass}</li>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+          </CardContent>
+       </Card>
           ))}
 </div>)
 }
