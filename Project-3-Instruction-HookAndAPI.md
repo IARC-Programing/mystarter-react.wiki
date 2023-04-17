@@ -167,7 +167,7 @@ return (<div>
 </div>)
 }
 ```
-
+12. **ลอง** แยกโค้ดสำหรับการ GET API ออกมาเป็นฟังก์ชัน และนอกจากให้มัน Run ตอนโหลดหน้านี้แล้ว ให้มีการ Search ได้ โดย Starwar API มีการอนุญาติให้ Search อยู่แล้ว เช่น `https://swapi.dev/api/people/?search=r2` ลองสร้างปุ่มสำหรับ Search และลองประยุกตใช้การ Search กับ TextBox ที่เราตั้งไว้ และปึ่ม Search ให้ทุกๆ ครั้งที่เรากดปุ่ม Search ระบบจะเอาข้อมูลจากใน Search Term ไปเป็น Query สำหรับการ Call API ด้วย  
 ### Information
 
 - [Axios](https://github.com/axios/axios)
