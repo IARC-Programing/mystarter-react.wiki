@@ -83,7 +83,7 @@ UI หลักๆ ที่ศูนย์วิจัยใช้ในตอ�
 
 7. ทดลองลง UI Library ตัวใดตัวหนึ่ง ในตัวอย่างนี้จะใช้ JoyUI ซึงเป็นเจ้าของเดียวกันกับ MUI หลักการเขียนเป็นหลักเดียวกัน เข้าไปลง package โดยการ npm install หรือ yarn add ตาม document ของ package นั้น ๆ โดยอย่าลืม `--save` เพื่อให้มันบันทึก package ที่ใช้ ลงใน `package.json` ซึ่งพวก Component Library ใหญ่ๆ บางตัว เช่น MUI,JoyUI, Chakra UI, AntD จะมีการให้เราใส่เป็น Provider และ Customize theme ครอบลงไปได้
 
-ตัวอย่างการทำ Theme Customization
+### ตัวอย่างการทำ Theme Customization
 - สร้างไฟล์ `theme.js` หรือชื่ออื่นๆ ก็ได้ โดยเป็น template ตามที่ document กำหนด สำหรับ MUI, JoyUI ที่ใช้จะเป็นดังนี้
 ```jx
 import { extendTheme } from '@mui/joy/styles';
@@ -134,3 +134,28 @@ ReactDOM.render(
 
 reportWebVitals();
 ```
+8. ลองนำ Component ต่างๆ มาใช้ เช่นพวก button ต่างๆ ในส่วนของ tailwind css เอาไว้ใช้สำหรับจัดโครงสร้างของ UI, Utility, Responsive หรือ Component ที่มีความเฉพาะของเรา
+ตัวอย่างส่วนของโค้ดที่ลองเพิ่มไปใน `App.js`
+```jsx
+import { Button, Card, CardContent } from "@mui/joy";
+ return (
+    <Card className='m-4 rounded-md border'>
+      <CardContent>
+        <h4>{title}</h4>
+        <div className='flex gap-2'>
+          <Button onClick={() => startProgram()}>Start</Button>
+          <Button color='success' onClick={() => restartProgram("world")}>
+            Restart
+          </Button>
+          <Button color='danger'>Down</Button>
+        </div>
+        {showData()}
+      </CardContent>
+    </Card>
+  );
+```
+เราจะเห็น UI ที่เป็นรูปเป็นร่างขึ้น และประหยัดเวลาทำงานลง
+![image](https://user-images.githubusercontent.com/32357242/232376517-372b8634-044f-4f08-9c81-7ec4df3a91bc.png)
+
+# 2.3 Layouting
+9. ทดลองวางพื้นที่ สร้างให้มี Header, Footer, ส่วนของ content และส่วนอื่นๆ ไม่ว่าจะเป็น Sidebars หรืออื่น ๆ โดยจะวางเองหรือ Copy มาจากแหล่งที่ปล่อยอย่าง Tailwind Component หรือ่อื่นๆ ก็ได้ หรือจะเอา component ที่ได้จากการใช้ React Libtaty ต่างๆ ก็ได้
