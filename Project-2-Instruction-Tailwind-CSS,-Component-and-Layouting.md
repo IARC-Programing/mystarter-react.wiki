@@ -64,12 +64,12 @@
 ลองติดตั้ง IntellSense for CSS class names in HTML จะช่วยเป็น autocomplete class ต่าง ๆ จาก CSS ที่เราติดตั้ง และลองติดตั้ง Tailwind CSS IntelliSense จะเป็นการ Preview การใช้งานพวกสีต่างๆ และช่วยการเขียนของ Tailwind CSS
 
 ## ลองหา Component Example มาใช้
-มีหลายแห่งที่ให้ Tailwind Component แบบ copy มาใช้ได้ เช่น [Tailwind Components](https://tailwindcomponents.com/), [Tailgrid](https://tailgrids.com/), [Tailwind Element](https://tailwind-elements.com/) และอื่นๆ อีกมากมาย
+มีหลายแห่งที่ให้ Tailwind Component แบบ copy มาใช้ได้ เช่น [Tailwind Components](https://tailwindcomponents.com/), [Tailgrid](https://tailgrids.com/), [Tailwind Element](https://tailwind-elements.com/), [Flowbite](https://flowbite.com) และอื่นๆ อีกมากมาย
 
 # 2.2 UI Components
 ถึงแม้ว่า Tailwind CSS จะมีการทำงานที่ให้อิสระเสรี และมีคนออกแบบ UI Component ให้เราสามารถนำโค้ดของเขามาใช้ได้มากอยู่พอสมควร แต่ว่าในการทำงานหากเราไม่มีเวลามากพอที่จะพัฒนา Component ที่ครบ หรือพร้อมใช้งาน อีกทางเลือกหนึ่งคือการใช้ UI Component Library ต่างไว้อย่างครบถ้วน แม้อาจจะเสีย Performance ไปบ้าง แต่ก็น้อยมากๆ ถ้าหากเทียบกับเวลาในการพัฒนา
 
-UI Components ที่เป็นที่นิยมหลัก ๆ และมี component ค่อนข้างเยอะและครบ เช่น [MUI](https://mui.com) จะมีทั้ง Material UI, MUI Based และ Joy UI, [AntD](https://ant.design/docs/react), [Mantine](https://mantine.dev/) แต่พวกนี้อาจจะมีความซับซ้อนบ้าง และยังมี UI Library อื่น ๆ ที่อาจจะไม่ได้ครบแบบนี้ แต่เขียนง่ายลงมา และเหมาะกับระบบเล็กๆ เช่น [Chakra UI](https://chakra-ui.com/), [Reactstrap](https://reactstrap.github.io/?path=/story/home-installation--page), [Evergreen UI](https://evergreen.segment.com/)  หรือ Official ของ Tailwind เลยคือ [Headless UI](https://headlessui.com/)และอื่นๆ อีกมากมาย
+UI Components ที่เป็นที่นิยมหลัก ๆ และมี component ค่อนข้างเยอะและครบ เช่น [MUI](https://mui.com) จะมีทั้ง Material UI, MUI Based และ Joy UI, [AntD](https://ant.design/docs/react), [Mantine](https://mantine.dev/) แต่พวกนี้อาจจะมีความซับซ้อนบ้าง และยังมี UI Library อื่น ๆ ที่อาจจะไม่ได้ครบแบบนี้ แต่เขียนง่ายลงมา และเหมาะกับระบบเล็กๆ เช่น [Chakra UI](https://chakra-ui.com/), [Reactstrap](https://reactstrap.github.io/?path=/story/home-installation--page), [Evergreen UI](https://evergreen.segment.com/)  หรือ Official ของ Tailwind เลยคือ [Headless UI](https://headlessui.com/) รวมถึงที่ได้รับความนิยมมาอย่างรวดเร็วเช่น [Flowbite](https://flowbite.com) และอื่นๆ อีกมากมาย
 
 UI หลักๆ ที่ศูนย์วิจัยใช้ในตอนนี้คือ MUI และ Chakra UI
 
@@ -159,3 +159,6 @@ import { Button, Card, CardContent } from "@mui/joy";
 
 # 2.3 Layouting
 9. ทดลองวางพื้นที่ สร้างให้มี Header, Footer, ส่วนของ content และส่วนอื่นๆ ไม่ว่าจะเป็น Sidebars หรืออื่น ๆ โดยจะวางเองหรือ Copy มาจากแหล่งที่ปล่อยอย่าง Tailwind Component หรือ่อื่นๆ ก็ได้ หรือจะเอา component ที่ได้จากการใช้ React Libtaty ต่างๆ ก็ได้
+
+ตัวอย่างหลังจากเสร็จแล้ว (ในตัวอย่างเอา html component จากทาง [flowbite](https://flowbite.com)) มา
+![image](https://user-images.githubusercontent.com/32357242/232495433-0af9bfee-1e12-4331-819c-586c36fe72d4.png)
