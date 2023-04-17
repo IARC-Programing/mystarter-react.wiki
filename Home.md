@@ -49,29 +49,13 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - [Node Package Manager / NPM](https://www.npmjs.com/)
 - [Starwar API](https://swapi.dev/)
 
-## Project 5 Routing with React Router
-
-### Instruction and Code
-
-- ในโฟลเดอร์ [05-Routing](05-Routing/)
-
-## Project 6 Create Basic Express Backend
+## Project 4 Create Basic Express Backend
 
 ### Instruction and Code
 
 - ทดลองสร้าง Express Backend โดยไม่ต้องยังเชื่อมต่อกับ Database
 - ทดลองสร้าง API ที่มี GET/POST/PUT/DELETE แล้วลงทดสอบด้วย API Caller ไม่ว่าจะเป็น Postman, Insomnia, Swagger,etc.
-- แนะนำให้ลอง Follow จาก Link ที่ 1 ก่อนแล้วถ้ามั่นใจก็เพิ่มตัว MongoDB
-
-### Information
-
-- [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
-- [ExpressJS Official Doc](https://expressjs.com/)
-
-## Project 7 Access Database and Basic Query
-
-### Instruction and Code
-
+- ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
 - เปลี่ยนจากการ Fetch ข้อมูลบน JSON หรือเชื่อมต่อคุยกับ Backend เฉยๆ ให้ Backend คุยกับ MongoDB
@@ -80,10 +64,20 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ### Information
 
+- [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - [ทำ Backend API ด้วย Node.js และ MongoDB กันดีกว่า](https://devahoy.com/blog/2019/08/build-api-with-express-and-mongoose/)
 - [MongoDB Official Website](https://www.mongodb.com/)
 - [Mongoose Official Doc](https://mongoosejs.com/)
 - [Download MongoDB Community Server](https://www.mongodb.com/try/download/community)
+- [ExpressJS Official Doc](https://expressjs.com/)
+
+
+## Project 5 Routing with React Router
+
+### Instruction and Code
+
+- ในโฟลเดอร์ [05-Routing](05-Routing/)
+
 
 ## Project 8 Frontend and Backend
 
