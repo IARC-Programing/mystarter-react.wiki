@@ -83,16 +83,26 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
    ```js
     const mockUser = [
      { id: 1, name: "Theethawat", department: "Software" },
-  {
-    id: 2,
-    name: "Thanachit",
-    department: "Software",
-  },
-  { id: 3, name: "Paipan", department: "Software" },
-  { id: 4, name: "Aekapol", department: "Automation" },
-];
+     {id: 2, name: "Thanachit",department: "Software"},
+     { id: 3, name: "Paipan", department: "Software" },
+     { id: 4, name: "Aekapol", department: "Automation" },
+    ];
    ```
-   จากนั้นสร้าง API สำหรับการ GET โดยเราจะสร้าง `/user` และ `/user/:id` สำหรับการ Get All User และ Get One User โดยเราจะใช้การตั้งชื่อตัวแปรแบบ camelCase [camel case VS snake case .. สไตล์การเขียนโค้ด 2 แบบที่เจอบ่อย](https://www.tamemo.com/post/20/camel-case-vs-snake-case/) เราจะสร้าง app.get เพิ่มมา
+   จากนั้นสร้าง API สำหรับการ GET โดยเราจะสร้าง `/user` และ `/user/:id` สำหรับการ Get All User และ Get One User โดยเราจะใช้การตั้งชื่อตัวแปรแบบ camelCase [camel case VS snake case .. สไตล์การเขียนโค้ด 2 แบบที่เจอบ่อย](https://www.tamemo.com/post/20/camel-case-vs-snake-case/) เราจะสร้าง app.get เพิ่มมา โดยมันจะมี parameters ออกมา จริงๆ แล้ว คือ 3 ตัว `req`,`res`,`next` โดย req จะใช้แทน request ที่่ user ส่งมา res คือ response ที่เราจะส่งไปที่ user และ next คือ การเอาไว้ Handle Middleware ต่าง ๆ  
+   ```js
+    app.get("/user", (req, res) => {
+       console.log("Find All Users");
+       res.json({ rows: mockUser });
+    });
+
+    app.get("/user/:id", (req, res) => {
+      console.log("Fine One User with Id" + req.params.id);
+      const foundUser = mockUser.find(
+         (data) => data.id === parseInt(req.params.id)
+      );
+      res.json(foundUser);
+    });
+   ```
 
 ### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
