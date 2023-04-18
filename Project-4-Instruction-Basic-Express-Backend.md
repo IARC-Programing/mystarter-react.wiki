@@ -11,8 +11,7 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
    ```
    npm init -y
    ```
-  ระบบจะสร้างไฟล์ package.json ขึ้นมา การทำงานตรงนี้จะเป็นการเริ่มสร้าง Node.js Project จากเริ่มต้นเลย ไม่เหมือนกับ React ที่มี Command Line Set create-react-app ให้ใช้งานเตรียม 
- โครงสร้างโฟลเดอร์พื้นฐานมาให้ จริงๆ แล้วของ express.js ก็มีเหมือนกัน แต่เราจะเริ่มสร้างจากโปรเจกต์เปล่าๆ เลย
+   ระบบจะสร้างไฟล์ package.json ขึ้นมา การทำงานตรงนี้จะเป็นการเริ่มสร้าง Node.js Project จากเริ่มต้นเลย ไม่เหมือนกับ React ที่มี Command Line Set create-react-app ให้ใช้งานเตรียม โครงสร้างโฟลเดอร์พื้นฐานมาให้ จริงๆ แล้วของ express.js ก็มีเหมือนกัน แต่เราจะเริ่มสร้างจากโปรเจกต์เปล่าๆ เลย
 
 3. ลง Package ของ Express.js
    ```
@@ -42,6 +41,31 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
    ``` 
    และจากนั้นลองเปิดเว็บบราวเซอร์ขึ้นมาโดยเข้าไปที่ http://localhost:3001
 
+6. สร้างคำสั่งใน `package.json` ใน script ตั้งค่า script dev เป็นการรัน node index.js
+   ```json
+   {
+     "name": "backend",
+     "version": "1.0.0",
+     "description": "",
+     "main": "index.js",
+     "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "dev": "node index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+    "express": "^4.18.2"
+   }
+   }
+   ```
+   จากนั้นลองรันโค้ดด้วย `npm run dev` มันจะไปเรียก node index.js ให้ 
+7. ลง Library nodemon เพื่อให้ระบบมันสามารถรันระบบ และให้มัน restart ทุกครั้งที่มีโค้ดเปลี่ยน โดยเราจะลงแบบ development ก็ได้มันจะดึงลงมาเฉพาะตอนเรา development
+   ```shell
+     npm install --save-dev nodemon
+   ```
+   แล้วปรับ script dev จาก node index.js เปลี่ยนเป็น `nodemon index.js`
 
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
