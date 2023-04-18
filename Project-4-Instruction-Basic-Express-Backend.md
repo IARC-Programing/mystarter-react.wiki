@@ -13,14 +13,35 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
    ```
   ระบบจะสร้างไฟล์ package.json ขึ้นมา การทำงานตรงนี้จะเป็นการเริ่มสร้าง Node.js Project จากเริ่มต้นเลย ไม่เหมือนกับ React ที่มี Command Line Set create-react-app ให้ใช้งานเตรียม 
  โครงสร้างโฟลเดอร์พื้นฐานมาให้ จริงๆ แล้วของ express.js ก็มีเหมือนกัน แต่เราจะเริ่มสร้างจากโปรเจกต์เปล่าๆ เลย
+
 3. ลง Package ของ Express.js
    ```
    npm install --save express
    ```
    มันจะมีโฟลเดอร์ `node_modules` ขึ้นมา ซึ่งถ้าเราสร้าง Git มา ใน node_modules จะไปถูกรวมใน Git ด้วย ซึ่งเราไม่ควรทำอย่างงั้น เพราะมันเป็นไลบารี่ซึ่งมีจำนวนไฟล์ค่อนข้างมาก เราจะสร้างไฟล์ที่เรียกว่า `.gitignore` แล้วใส่ `node_modules/` เข้ามา เพื่อจะให้ Git มันไม่เข้าถึง node_modules 
    ```script
-   node_modules/
+    node_modules/
    ```
+4. สร้างไฟล์ index.js ขึ้นมา เหมือนเป็นไฟล์เริ่มต้นของโปรเจกต์นี้ เราจะเขียน JavaScript ในแบบ Common JS ซึ่งเป็นพื้นฐาน และ เป็นแบบที่นิยมใน Node.js มันจะเป็นการเขียนแบบ `const sth = require('')` และปิดด้วย `module.exports = {}` จะต่างกับแบบ JavaScript Module ที่เขียนใน React ซึ่งจริงๆ เราเองก็สามารถเขียน JavaScript Module ใน Node.js ได้ โดยใส่ `"type":"module"` เข้าไปใน package.json  แต่ในที่นี้เราจะใช้ common.js ก่อน
+   ```js
+      const express = require('express');
+      const app = express();
+      const port = 3001;
+
+      app.get('/', (req, res) => {
+         res.send('Hello World!')
+      })
+
+      app.listen(port, () => {
+         console.log(`Example app listening on port ${port}`);
+      })
+   ```
+5. รันไฟล์นี้ขึ้นมาโดยใช้คำสั่ง 
+   ```
+    node index.js
+   ``` 
+   และจากนั้นลองเปิดเว็บบราวเซอร์ขึ้นมาโดยเข้าไปที่ http://localhost:3001
+
 
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
