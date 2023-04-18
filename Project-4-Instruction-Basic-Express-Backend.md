@@ -296,6 +296,13 @@ app.use("/user", userRouter);
 ```
 ถ้าไม่มีอะไรผิดพลาด เราก็จะสามารถ Call ทุกสิ่งทุกอย่างได้เหมือนเดิม
 
+24. ในการทำงานจริง การเขียนแบบนี้อาจมี path ที่ไปชนกับของ frontend ทำให้ทำงานได้ลำบาก ดังนั้นเราจึงนิยมติด `/api` ไว้ข้างหน้าอีกชัเ้นหนึ่ง
+```js
+   app.use("/api/user", userRouter);
+```
+ปรับ Connection ในส่วนของ API GUI Client ด้วย
+![image](https://user-images.githubusercontent.com/32357242/232858147-a020950c-711c-4459-a626-f89d3187f149.png)
+
 
 ### Information
 - [ทำ Backend API ด้วย Node.js และ MongoDB กันดีกว่า](https://devahoy.com/blog/2019/08/build-api-with-express-and-mongoose/)
