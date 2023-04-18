@@ -143,8 +143,12 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
    โดยการเขียนตรงนี้เป็นแบบ Promise สามารถเปลี่ยนเป็นเขียนแบบ Try / Catch ก็ได้ ตรง uri นั้นจะเป็นการเขียนแบบ mongodb connection string ที่จะเป็น `mongodb://username:password@host:port/databasename` ถ้าส่วนไหนไม่มีก็สามารถละไว้ได้ จากนั้นลองรันแอพพลิเคชั่นของเราดู
 
 14. สร้างโมเดล และ โครงสร้าง (Schema) สำหรับการข้อมูล User ขึ้นมา โดยเพื่อความเป็นระเบียบ เราจะสร้างโฟลเดอร์ชื่อ models ขึ้นมาในระดับ root ของ backend จากนั้นเราจะสร้างไฟล์ชื่อ `User.js` (ไฟล์ที่เก็บพวก Schema หรือ Model อะไรต่างๆ เรามักจะให้ขึ้นต้นด้วยตัวพิมพ์ใหญ่)
+
 ตัวอย่างการวางไฟล์
+
 ![image](https://user-images.githubusercontent.com/32357242/232843959-7d94b604-14f1-4e92-a49d-5ee80cbf3e0a.png)
+
+
 ตัวอย่างไฟล์ User.js
 ```js
 const mongoose = require("mongoose");
@@ -160,6 +164,43 @@ module.exports = User;
 
 ```
 โดยเราเริ่มจาก const = require เป็นเหมือนการ import library เข้ามา ก่อนที่เราจะนิยามโครงสร้างข้อมูล (Schema) และสร้างโมเดล ที่เหมือนเป็นก้อนกลมๆ ที่่แทนข้อมูล Collection นี้ของเราในฐานข้อมูลเลย จากนั้นจึง module.exports ออกไป จะคล้ายๆ กับการ export default คือให้ไฟล์นี้เป็นตัวแทนของ Model ไปเลย
+
+15. Import Model ของ User เข้าไปที่ไฟล์ index ของเรา 
+```js
+const User = require("./models/User");
+```
+
+16. ปรับฟังก์ชันในการ Get All User ให้เป็นการเอาข้อมูลจาก MongoDB แทน โดยในการดำเนินการกับ MongoDB ซึ่งเป็นฐานข้อมูล ถือว่าเป็นการดำเนินการกับ I/O ภายนอกโปรแกรม ที่อาจใช้เวลามากน้อยเราคาดการณ์ไม่ได้ ดังนั้นจะต้องใช้ 2 อย่าง คือการคุมด้วย async/await หรือ Promise และ ต้องคุมด้วย Error Handling (ไม่ว่าจะเป็น try/catch หรือ .then .catch ก้ได้) ทุกครั้งเสมอ ในส่วนของฟังก์ชันที่เราจะเรียกใช้จากโมเดล สามารถไปดูใน Document ของทาง Mongoose ได้ มันจะมีทั้ง find, findOne, createOne, save, editOne, etc.
+
+- วิธีการเขียนแบบ Promise
+```js
+app.get("/user", (req, res) => {
+  console.log("Find All Users");
+  User.find()
+    .then((data) => {
+      res.json({ rows: data });
+    })
+    .catch((err) => {
+      res.status(404).json({ err });
+    });
+});
+```
+
+- วิธีการเขียนแบบ async/await และ try/catch เราต้องเพิ่ม async ไปหน้า req เพื่อบอกว่าฟังก์ชันนี้เป็น asynchronous function ฟังก์ชันด้านไหนจึงสามารถเป็น asynchronous ได้
+```js
+app.get("/user", async (req, res) => {
+  console.log("Find All Users");
+  try {
+    const result = await User.find();
+    res.json({ rows: result });
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+```
+ลองทำการยิง Request ดูจะพบ Result คล้ายๆ แบบนี้
+ 
+![image](https://user-images.githubusercontent.com/32357242/232847985-e2138684-6e2f-4816-a4ab-d854e3f9f8db.png)
 
 
 
