@@ -103,6 +103,9 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
       res.json(foundUser);
     });
    ```
+   เราจะ Return จากอะไรก็ได้ รูปแบบใดก็ได้ แต่ใน JavaScript นิยมส่งข้อมูลกันผ่าน JSON  ใน req จะมี attribute ที่ชื่อว่า params ขึ้นมาเอาไว้เรียก path variable เช่น ถ้าเรามี `:id` ก็จะมี req.params.id ส่วนถ้าสมมติ `:userId` ก็จะมี req.params.userId ลองดูผลที่ได้ใน Browser
+9. หาโปรแกรม REST API Management Tools เช่น [Postman](https://www.postman.com/downloads/), [Insomnia](https://insomnia.rest/), [hoppscotch](https://github.com/hoppscotch/hoppscotch), [SwaggerUI](https://swagger.io/tools/swagger-ui/) จะสามารถที่จะ Call API ตัวอื่นๆ นอกจาก GET ใน Browser 
+
 
 ### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
