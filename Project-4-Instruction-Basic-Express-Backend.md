@@ -67,6 +67,19 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
    ```
    แล้วปรับ script dev จาก node index.js เปลี่ยนเป็น `nodemon index.js`
 
+### Information
+
+- [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
+- [ExpressJS Official Doc](https://expressjs.com/)
+
+## 4.2 REST API เบื้องต้น
+REST API จริงๆ แล้วจะมีด้วยกันหลายคำสั่ง แต่คำสั่งที่ได้รับความนิยมก็จะเป็น `GET`,`POST`,`PUT`,`DELETE` 
+- การ GET เป็นการใช้สำหรับ Retrieve หรือ Read ข้อมูล ส่วนใหญ่สำหรับ `/` เปล่า ๆ มักจะใช้กับ Find All  ใช้ `/:id` เช่น `/1dsdedpp2031` เมื่อ  1dsdedpp2031 เป็น ID มักจะใช้เป็นการ Find By Id แบบนี้เรียกว่า **path variable** ส่วนการ Search หรือ filter ต่างๆ มักจะใช้เป็น `/?name=ti&department=it` โดยทั้ง `name` และ `department` จะเรียกว่า **Query Variable** ในการ GET เราจะมีแค่ Params กับ Query Variable จะไม่สามารถส่ง Body มาได้
+- การ POST มักใช้สำหรับการเอามาสร้าง Record สามารถส่ง Body มาได้
+- การ PUT จะเป็นการใช้สำหรับแก้ไขข้อมูล ใน Record
+- การ DELETE จะใช้สำหรับการลบ Record
+
+### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
@@ -74,11 +87,8 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
 - ลองฝึกการใช้การทำงานแบบ Asynchronous ใน JavaScript เช่นการใช้ async/await หรือการใช้ .then() หรือการใช้ Promise
 - ฝึกการทำ Error Handling เพราะในการดึงข้อมูลกับ Database มันเป็น I/O อย่างหนึ่ง เราควรเข้าถึงมันแบบ asynchronous แล้วอะไรที่เราไม่แน่ใจผลมันแน่นอน รวมไปถึง Asynchronous เราก็ควรเขียน Error Handling ไม่ว่าจะในรูปของ try catch หรือ .then() .catch() ก็ตาม
 
-### Information
 
-- [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - [ทำ Backend API ด้วย Node.js และ MongoDB กันดีกว่า](https://devahoy.com/blog/2019/08/build-api-with-express-and-mongoose/)
 - [MongoDB Official Website](https://www.mongodb.com/)
 - [Mongoose Official Doc](https://mongoosejs.com/)
 - [Download MongoDB Community Server](https://www.mongodb.com/try/download/community)
-- [ExpressJS Official Doc](https://expressjs.com/)
