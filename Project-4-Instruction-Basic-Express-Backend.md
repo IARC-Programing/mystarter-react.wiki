@@ -202,6 +202,41 @@ app.get("/user", async (req, res) => {
  
 ![image](https://user-images.githubusercontent.com/32357242/232847985-e2138684-6e2f-4816-a4ab-d854e3f9f8db.png)
 
+17. **ลอง** Query ข้อมูลจากฐานข้อมูลสำหรับการ Get One User (ใช้ .findById)
+
+## เพิ่มข้อมูลลงใน Database
+18. เพื่อรองรับการส่ง Body ของ Request มาที่ระบบของเรา เราจะใช้การ use middleware หรือเหมือนกับการใช้ปลั๊กอิน ที่ express.js ไม่ได้เปิดใช้ตั้งแต่แรก มี 2 ตัวที่เราจะเปิดใช้คือ express.json และ express.urlencoded ซึ่งเราจะใช้วิธี `app.use()` โดยที่ use เป็นคำกลางที่ใช้แทน GET/POST/PUT/DELETE ต่างๆ แล้วยังเป็นการใส่ Middleware หรือฟังก์ชันขั้นกลางเข้าไปได้อีกด้วย เราจะวางอันนี้ไว้ข้างบนสุด
+```js
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+```
+
+19. เขียนตัวรองรับ POST method แล้วให้มันแสดง body ที่ได้มา
+```js
+
+app.post("/user", async (req, res) => {
+  console.log("Create User Body", req.body);
+  res.json(req.body);
+});
+```
+จากนั้นเราส่ง Request ที่มี Body จากตัว REST API Client GUI โดยเลือก Content Type เป็น application/json
+![image](https://user-images.githubusercontent.com/32357242/232852812-26419f0e-0293-42b2-8336-c0e274ccc006.png)
+
+20. ทำการเพิ่มลงในฐานข้อมูลด้วยการ new Model Object ตัวใหม่แล้ว Save เข้าไปที่ model จากนั้นลองเช็คจาก GET ดูว่าข้อมูลของเราเข้าไปแล้วจริงหรือไม่(ใน Create เรามัก Response ออกมาด้วย Status Code 201)
+```js
+app.post("/user", async (req, res) => {
+  console.log("Create User Body", req.body);
+  const newUser = new User(req.body);
+  try {
+    await newUser.save({});
+    res.status(201).json(newUser);
+  } catch (error) {
+    res.status(400).json({ err: error });
+  }
+});
+```
+ข้อมูลใหม่เข้ามาแล้ว
+![image](https://user-images.githubusercontent.com/32357242/232853513-8a2b4054-2a64-4837-b9b9-c72a7c498551.png)
 
 
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
