@@ -238,12 +238,69 @@ app.post("/user", async (req, res) => {
 ข้อมูลใหม่เข้ามาแล้ว
 ![image](https://user-images.githubusercontent.com/32357242/232853513-8a2b4054-2a64-4837-b9b9-c72a7c498551.png)
 
+21. **ลอง** สร้าง API ในส่วนของ PUT และ Delete (ในการแก้ไขสามารถใช้ .findByIdAndUpdate หรือ .updateOne ได้ มักตอบกลับเป็น 200 ส่วนใน Delete สามารถใช้ .findByIdAndDelete หรือ .deleteOne ได้ มักตอบกลับเป็น 204 ถ้าสำเร็จ)
+
+## Sub Routing and Code Organization
+เมื่อสักครู่เราได้วางเกือบทุกอย่างไว้ในหน้าแรกหมดเลย ซึ่งในอนาคตถ้าหากว่ามันมี Routing จำนวนมาก ก็จะทำให้รกตาและอาจสับสนได้ เราจะใช้ในเรื่องของการกระจาย Router มาช่วย เริ่มจาก
+22. สร้างโฟลเดอร์ routes ใน Root ของ Backend และสร้างไฟล์ user.routes.js สำหรับเก็บ Router สำหรับ User จากนั้นเริ่มสร้าง Router  ย่อย จาก express
+```js
+const express = require("express");
+const router = express.Router();
+
+module.exports = router;
+```
+23. ย้ายโค้ดในส่วนของ Routerของ User จากหน้า index.js มาอยู่ในไฟล์นี้ อย่าลืม import dependencies ให้ครบ กรณีติดการเรียกใช้ไฟล์อื่นมาด้วย ในที่นี้จะเปลี่ยน app. เป็น router. เพื่อความเข้าใจ แต่จริงๆ แล้วชื่อต่างๆ ไม่ได้ผล และเราจะเอาชื่อหลัง / ในตรงหลัง router.get ออกเลย เนื่องจากเราจะเขียนมันครอบอีกที
+```js
+const express = require("express");
+const router = express.Router();
+const User = require("../models/User");
+
+router.get("/", async (req, res) => {
+  console.log("Find All Users");
+  try {
+    const result = await User.find();
+    res.json({ rows: result });
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+
+router.get("/:id", async (req, res) => {
+  console.log("Find All Users");
+  try {
+    const result = await User.findById(req?.params?.id);
+    res.json(result);
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+
+router.post("/", async (req, res) => {
+  console.log("Create User Body", req.body);
+  const newUser = new User(req.body);
+  try {
+    await newUser.save({});
+    res.status(201).json(newUser);
+  } catch (error) {
+    res.status(400).json({ err: error });
+  }
+});
+
+module.exports = router;
+
+```
+จากนั้นกลับไปที่ index.js ทำการ import ไฟล์ Router ของ User เข้าไป และใส่ app.use ในการเป็น middleware ส่งต่อไปให้อีกหน้าหนึ่ง
+```js
+const userRouter = require('./routes/user.routes')
+app.use("/user", userRouter);
+```
+ถ้าไม่มีอะไรผิดพลาด เราก็จะสามารถ Call ทุกสิ่งทุกอย่างได้เหมือนเดิม
 
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
 - เปลี่ยนจากการ Fetch ข้อมูลบน JSON หรือเชื่อมต่อคุยกับ Backend เฉยๆ ให้ Backend คุยกับ MongoDB
 - ลองฝึกการใช้การทำงานแบบ Asynchronous ใน JavaScript เช่นการใช้ async/await หรือการใช้ .then() หรือการใช้ Promise
-- ฝึกการทำ Error Handling เพราะในการดึงข้อมูลกับ Database มันเป็น I/O อย่างหนึ่ง เราควรเข้าถึงมันแบบ asynchronous แล้วอะไรที่เราไม่แน่ใจผลมันแน่นอน รวมไปถึง Asynchronous เราก็ควรเขียน Error Handling ไม่ว่าจะในรูปของ try catch หรือ .then() .catch() ก็ตาม
+- ฝึกการทำ Error Handling เพราะในการดึงข้อมูลกับ Database มันเป็น I/O อย่างหนึ่ง เราควรเข้าถึงมันแบบ asynchronous แล้วอะไรที่เราไม่แน่ใจผลมันแน่นอน รวมไปถึง Asynchronous เราก็ควรเขียน Error Handling ไม่ว่าจะในรูปของ try catch หรือ .then() .catch() ก็ตาม 
 
 ### Information
 - [ทำ Backend API ด้วย Node.js และ MongoDB กันดีกว่า](https://devahoy.com/blog/2019/08/build-api-with-express-and-mongoose/)
