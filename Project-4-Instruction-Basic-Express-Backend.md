@@ -74,10 +74,25 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
 
 ## 4.2 REST API เบื้องต้น
 REST API จริงๆ แล้วจะมีด้วยกันหลายคำสั่ง แต่คำสั่งที่ได้รับความนิยมก็จะเป็น `GET`,`POST`,`PUT`,`DELETE` 
-- การ GET เป็นการใช้สำหรับ Retrieve หรือ Read ข้อมูล ส่วนใหญ่สำหรับ `/` เปล่า ๆ มักจะใช้กับ Find All  ใช้ `/:id` เช่น `/1dsdedpp2031` เมื่อ  1dsdedpp2031 เป็น ID มักจะใช้เป็นการ Find By Id แบบนี้เรียกว่า **path variable** ส่วนการ Search หรือ filter ต่างๆ มักจะใช้เป็น `/?name=ti&department=it` โดยทั้ง `name` และ `department` จะเรียกว่า **Query Variable** ในการ GET เราจะมีแค่ Params กับ Query Variable จะไม่สามารถส่ง Body มาได้
-- การ POST มักใช้สำหรับการเอามาสร้าง Record สามารถส่ง Body มาได้
-- การ PUT จะเป็นการใช้สำหรับแก้ไขข้อมูล ใน Record
-- การ DELETE จะใช้สำหรับการลบ Record
+- การ **GET** เป็นการใช้สำหรับ Retrieve หรือ Read ข้อมูล ส่วนใหญ่สำหรับ `/` เปล่า ๆ มักจะใช้กับ Find All  ใช้ `/:id` เช่น `/1dsdedpp2031` เมื่อ  1dsdedpp2031 เป็น ID มักจะใช้เป็นการ Find By Id แบบนี้เรียกว่า **Path Variable** ส่วนการ Search หรือ filter ต่างๆ มักจะใช้เป็น `/?name=ti&department=it` โดยทั้ง `name` และ `department` จะเรียกว่า **Query Variable** ในการ GET เราจะมีแค่ Params กับ Query Variable จะไม่สามารถส่ง Body มาได้
+- การ **POST** มักใช้สำหรับการเอามาสร้าง Record สามารถส่ง Body มาได้
+- การ **PUT** จะเป็นการใช้สำหรับแก้ไขข้อมูล ใน Record
+- การ **DELETE** จะใช้สำหรับการลบ Record
+
+8. สร้างข้อมูล Mockup ออกมาเป็น Array สักชุดหนึ่ง ตัวอย่างเช่น
+   ```js
+    const mockUser = [
+     { id: 1, name: "Theethawat", department: "Software" },
+  {
+    id: 2,
+    name: "Thanachit",
+    department: "Software",
+  },
+  { id: 3, name: "Paipan", department: "Software" },
+  { id: 4, name: "Aekapol", department: "Automation" },
+];
+   ```
+   จากนั้นสร้าง API สำหรับการ GET โดยเราจะสร้าง `/user` และ `/user/:id` สำหรับการ Get All User และ Get One User โดยเราจะใช้การตั้งชื่อตัวแปรแบบ camelCase [camel case VS snake case .. สไตล์การเขียนโค้ด 2 แบบที่เจอบ่อย](https://www.tamemo.com/post/20/camel-case-vs-snake-case/) เราจะสร้าง app.get เพิ่มมา
 
 ### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
