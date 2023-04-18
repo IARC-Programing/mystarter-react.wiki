@@ -108,18 +108,38 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
 ![image](https://user-images.githubusercontent.com/32357242/232824703-f6821c0c-3d3e-4931-a717-ca6059362c1d.png)
 
 # 4.3 Database Access
+## MongoDB Install and Test
 ในขั้นตอนนี้เราจะใช้ MongoDB ซึ่งเป็น Database แบบ Non Relational Database หรือบางที่ก็เรียกว่า NoSQL หมายความว่ามันไม่ได้บังคับให้เป็น Relational แต่มันก็สามารถเขียนให้มี Relational บางส่วนได้ แต่ถ้ามากเกินไป Performance อาจมี Drop ลงบ้าง ไม่เหมือน Relational MongoDB เป็น Document Based ที่มีลักษณะการเขียนเหมือนกับเป็นเอกสาร หรือเป็น JSON โดย จะมีศัพท์เรียกได้แก่ database หมายถึงฐานข้อมูล, collection หมายถึงเซทของข้อมูล ซึ่งถ้าใน Relational จะเรียกว่า Table และก็มี Record 
 
-MongoDB ไม่มีการกำหนดโครงสร้างที่แน่นอน โครงสร้างที่เกิดขึ้นในแต่ละ Collection เกิดจากการที่มันมีลักษณะของ record คล้ายกัน มี key หรือ column เดียวกัน
+> MongoDB ไม่มีการกำหนดโครงสร้างที่แน่นอน โครงสร้างที่เกิดขึ้นในแต่ละ Collection เกิดจากการที่มันมีลักษณะของ record คล้ายกัน มี key หรือ column เดียวกัน
 
 10. ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
-11. ลองเปิด MongoDB Compass แล้ว connect ไปที่ localserver (localhost:27017) ลอง create database ขึ้นมา และสร้าง collection ขึ้นมา
+11. ลองเปิด MongoDB Compass (หรือผ่าน GUI ตัวอื่นๆ) แล้ว connect ไปที่ localserver (localhost:27017) ลอง create database ขึ้นมา และสร้าง collection ขึ้นมา
    ![image](https://user-images.githubusercontent.com/32357242/232834891-c9caefb0-bd7c-4d54-9475-5da930cb5289.png)
    ลองเข้าไปที่ collection user และลองกด Add Data -> Insert Document ดู
    ![image](https://user-images.githubusercontent.com/32357242/232835647-89554135-8e11-4aa0-9e68-c6bc08cedc33.png)
    ลองใส่ข้อมูลจาก Mock Up ดูก็ได้ แต่ต้องใส่ให้ถูกรูปแบบ JSON คือ Key จะต้องมี "" ครอบด้วย และไม่มี , เกินมา 
 
-
+## Access Database With Mongoose
+เราจะเข้าถึง MongoDB โดยใช้ [Mongoose](https://mongoosejs.com/) Object Relational Mapping (ORM) ตัวหนึ่งของ MongoDB คือการมอง MongoDB Collection ให้อยู่่ในรูป Object นั่นเอง มันจะทำให้เราสะดวกกับการเขียนมากขึ้น เป็นการมอง Collection ที่ตอนแรก ไม่ได้มีโครงสร้างแน่นอนให้มันมีโครงสร้างขึ้นมา 
+12. ลง Library Mongoose ด้วย
+   ```
+    npm install mongoose --save
+   ```
+13. สร้าง connection ลงในหน้าของ index.js 
+   ```js
+    const mongoose = require('mongoose')
+    const uri = "mongodb://127.0.0.1:27017/react-starter-test";
+    mongoose.connect(uri).then(
+     () => {
+      console.log("Connection is Successful");
+     },
+     (err) => {
+      console.error("Connection to mongodb is error", err?.message);
+     }
+    );
+   ``` 
+   โดยการเขียนตรงนี้เป็นแบบ Promise สามารถเปลี่ยนเป็นเขียนแบบ Try / Catch ก็ได้ ตรง uri นั้นจะเป็นการเขียนแบบ mongodb connection string ที่จะเป็น `mongodb://username:password@host:port/databasename` ถ้าส่วนไหนไม่มีก็สามารถละไว้ได้ จากนั้นลองรันแอพพลิเคชั่นของเราดู
 ### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
