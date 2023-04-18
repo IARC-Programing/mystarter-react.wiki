@@ -122,6 +122,7 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
 
 ## Access Database With Mongoose
 เราจะเข้าถึง MongoDB โดยใช้ [Mongoose](https://mongoosejs.com/) Object Relational Mapping (ORM) ตัวหนึ่งของ MongoDB คือการมอง MongoDB Collection ให้อยู่่ในรูป Object นั่นเอง มันจะทำให้เราสะดวกกับการเขียนมากขึ้น เป็นการมอง Collection ที่ตอนแรก ไม่ได้มีโครงสร้างแน่นอนให้มันมีโครงสร้างขึ้นมา 
+
 12. ลง Library Mongoose ด้วย
    ```
     npm install mongoose --save
@@ -140,14 +141,35 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
     );
    ``` 
    โดยการเขียนตรงนี้เป็นแบบ Promise สามารถเปลี่ยนเป็นเขียนแบบ Try / Catch ก็ได้ ตรง uri นั้นจะเป็นการเขียนแบบ mongodb connection string ที่จะเป็น `mongodb://username:password@host:port/databasename` ถ้าส่วนไหนไม่มีก็สามารถละไว้ได้ จากนั้นลองรันแอพพลิเคชั่นของเราดู
-### Information
+
+14. สร้างโมเดล และ โครงสร้าง (Schema) สำหรับการข้อมูล User ขึ้นมา โดยเพื่อความเป็นระเบียบ เราจะสร้างโฟลเดอร์ชื่อ models ขึ้นมาในระดับ root ของ backend จากนั้นเราจะสร้างไฟล์ชื่อ `User.js` (ไฟล์ที่เก็บพวก Schema หรือ Model อะไรต่างๆ เรามักจะให้ขึ้นต้นด้วยตัวพิมพ์ใหญ่)
+ตัวอย่างการวางไฟล์
+![image](https://user-images.githubusercontent.com/32357242/232843959-7d94b604-14f1-4e92-a49d-5ee80cbf3e0a.png)
+ตัวอย่างไฟล์ User.js
+```js
+const mongoose = require("mongoose");
+
+const schema = new mongoose.Schema({
+  name: String,
+  department: String,
+});
+
+const User = mongoose.model("User", schema);
+
+module.exports = User;
+
+```
+โดยเราเริ่มจาก const = require เป็นเหมือนการ import library เข้ามา ก่อนที่เราจะนิยามโครงสร้างข้อมูล (Schema) และสร้างโมเดล ที่เหมือนเป็นก้อนกลมๆ ที่่แทนข้อมูล Collection นี้ของเราในฐานข้อมูลเลย จากนั้นจึง module.exports ออกไป จะคล้ายๆ กับการ export default คือให้ไฟล์นี้เป็นตัวแทนของ Model ไปเลย
+
+
+
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
 - เปลี่ยนจากการ Fetch ข้อมูลบน JSON หรือเชื่อมต่อคุยกับ Backend เฉยๆ ให้ Backend คุยกับ MongoDB
 - ลองฝึกการใช้การทำงานแบบ Asynchronous ใน JavaScript เช่นการใช้ async/await หรือการใช้ .then() หรือการใช้ Promise
 - ฝึกการทำ Error Handling เพราะในการดึงข้อมูลกับ Database มันเป็น I/O อย่างหนึ่ง เราควรเข้าถึงมันแบบ asynchronous แล้วอะไรที่เราไม่แน่ใจผลมันแน่นอน รวมไปถึง Asynchronous เราก็ควรเขียน Error Handling ไม่ว่าจะในรูปของ try catch หรือ .then() .catch() ก็ตาม
 
-
+### Information
 - [ทำ Backend API ด้วย Node.js และ MongoDB กันดีกว่า](https://devahoy.com/blog/2019/08/build-api-with-express-and-mongoose/)
 - [MongoDB Official Website](https://www.mongodb.com/)
 - [Mongoose Official Doc](https://mongoosejs.com/)
