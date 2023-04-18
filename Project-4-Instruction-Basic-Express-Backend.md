@@ -105,6 +105,7 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
    ```
    เราจะ Return จากอะไรก็ได้ รูปแบบใดก็ได้ แต่ใน JavaScript นิยมส่งข้อมูลกันผ่าน JSON  ใน req จะมี attribute ที่ชื่อว่า params ขึ้นมาเอาไว้เรียก path variable เช่น ถ้าเรามี `:id` ก็จะมี req.params.id ส่วนถ้าสมมติ `:userId` ก็จะมี req.params.userId ลองดูผลที่ได้ใน Browser
 9. หาโปรแกรม REST API Management Tools เช่น [Postman](https://www.postman.com/downloads/), [Insomnia](https://insomnia.rest/), [hoppscotch](https://github.com/hoppscotch/hoppscotch), [SwaggerUI](https://swagger.io/tools/swagger-ui/) จะสามารถที่จะ Call API ตัวอื่นๆ นอกจาก GET ใน Browser 
+![image](https://user-images.githubusercontent.com/32357242/232824703-f6821c0c-3d3e-4931-a717-ca6059362c1d.png)
 
 
 ### Information
