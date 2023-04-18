@@ -3,7 +3,7 @@
 Express.js เป็นไลบารี่หนึ่งที่ได้รับความนิยมสำหรับการทำ REST API สำหรับ Node.js จะง่ายกว่าการเขียน HTTP Server เฉยๆ แต่อาจจะไม่ได้ Complex เหมือนกับ Nuxt.js หรือเฟรมเวิร์คอื่น ๆ Application ในโปรเจกต์นี้จะเป็นการทดลองสร้าง Express Backend โดยไม่ต้องยังเชื่อมต่อกับ Database ทดลองสร้าง API ที่มี GET/POST/PUT/DELETE แล้วลงทดสอบด้วย API Caller ไม่ว่าจะเป็น Postman, Insomnia, Swagger,etc.
 
 
-## 4.1 Basic Express Backend
+# 4.1 Basic Express Backend
 
 1. ใน Root Project สร้างโฟลเดอร์ 2 โฟลเดอร์ คือ frontend กับ backend จากนั้น copy โค้ดที่ทำบน React ทั้งหมดเข้ามาอยู่ในโฟลเดอร์ frontend (วิธีที่เหมาะสมคือ Copy มาเฉพาะส่วนอื่น ๆ นอกจาก `node_modules` แล้วจึงค่อย `npm install` ใหม่)
    ![image](https://user-images.githubusercontent.com/32357242/232794545-4714e8e3-db88-4244-a06a-d268e76b1f3f.png)
@@ -72,7 +72,7 @@ Express.js เป็นไลบารี่หนึ่งที่ได้ร
 - [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
 - [ExpressJS Official Doc](https://expressjs.com/)
 
-## 4.2 REST API เบื้องต้น
+# 4.2 REST API เบื้องต้น
 REST API จริงๆ แล้วจะมีด้วยกันหลายคำสั่ง แต่คำสั่งที่ได้รับความนิยมก็จะเป็น `GET`,`POST`,`PUT`,`DELETE` 
 - การ **GET** เป็นการใช้สำหรับ Retrieve หรือ Read ข้อมูล ส่วนใหญ่สำหรับ `/` เปล่า ๆ มักจะใช้กับ Find All  ใช้ `/:id` เช่น `/1dsdedpp2031` เมื่อ  1dsdedpp2031 เป็น ID มักจะใช้เป็นการ Find By Id แบบนี้เรียกว่า **Path Variable** ส่วนการ Search หรือ filter ต่างๆ มักจะใช้เป็น `/?name=ti&department=it` โดยทั้ง `name` และ `department` จะเรียกว่า **Query Variable** ในการ GET เราจะมีแค่ Params กับ Query Variable จะไม่สามารถส่ง Body มาได้
 - การ **POST** มักใช้สำหรับการเอามาสร้าง Record สามารถส่ง Body มาได้
@@ -107,10 +107,21 @@ REST API จริงๆ แล้วจะมีด้วยกันหลา�
 9. หาโปรแกรม REST API Management Tools เช่น [Postman](https://www.postman.com/downloads/), [Insomnia](https://insomnia.rest/), [hoppscotch](https://github.com/hoppscotch/hoppscotch), [SwaggerUI](https://swagger.io/tools/swagger-ui/) จะสามารถที่จะ Call API ตัวอื่นๆ นอกจาก GET ใน Browser 
 ![image](https://user-images.githubusercontent.com/32357242/232824703-f6821c0c-3d3e-4931-a717-ca6059362c1d.png)
 
+# 4.3 Database Access
+ในขั้นตอนนี้เราจะใช้ MongoDB ซึ่งเป็น Database แบบ Non Relational Database หรือบางที่ก็เรียกว่า NoSQL หมายความว่ามันไม่ได้บังคับให้เป็น Relational แต่มันก็สามารถเขียนให้มี Relational บางส่วนได้ แต่ถ้ามากเกินไป Performance อาจมี Drop ลงบ้าง ไม่เหมือน Relational MongoDB เป็น Document Based ที่มีลักษณะการเขียนเหมือนกับเป็นเอกสาร หรือเป็น JSON โดย จะมีศัพท์เรียกได้แก่ database หมายถึงฐานข้อมูล, collection หมายถึงเซทของข้อมูล ซึ่งถ้าใน Relational จะเรียกว่า Table และก็มี Record 
+
+MongoDB ไม่มีการกำหนดโครงสร้างที่แน่นอน โครงสร้างที่เกิดขึ้นในแต่ละ Collection เกิดจากการที่มันมีลักษณะของ record คล้ายกัน มี key หรือ column เดียวกัน
+
+10. ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
+11. ลองเปิด MongoDB Compass แล้ว connect ไปที่ localserver (localhost:27017) ลอง create database ขึ้นมา และสร้าง collection ขึ้นมา
+   ![image](https://user-images.githubusercontent.com/32357242/232834891-c9caefb0-bd7c-4d54-9475-5da930cb5289.png)
+   ลองเข้าไปที่ collection user และลองกด Add Data -> Insert Document ดู
+   ![image](https://user-images.githubusercontent.com/32357242/232835647-89554135-8e11-4aa0-9e68-c6bc08cedc33.png)
+   ลองใส่ข้อมูลจาก Mock Up ดูก็ได้ แต่ต้องใส่ให้ถูกรูปแบบ JSON คือ Key จะต้องมี "" ครอบด้วย และไม่มี , เกินมา 
+
 
 ### Information
 - ลอง Follow จากบทความนี้ [สร้าง RESTful API ด้วย Express — Express 101](https://medium.com/@aofleejay/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-restful-api-%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2-express-express-101-ee37cc4952b4)
-- ติดตั้ง Mongo DB Community Server ในเครื่อง มันจะมาพร้อม MongoDB Compass และอาจจะลง Studio3T เป็นหนึ่ง GUI Tools ที่ช่วยได้
 - ลองทำ Backend Express ของเราให้เชื่อมต่อกับ MongoDB ได่้ โดยใช้ Mongoose ซึ่งเป็น ORM ตัวหนึ่งที่นิยมใน Node.js
 - เปลี่ยนจากการ Fetch ข้อมูลบน JSON หรือเชื่อมต่อคุยกับ Backend เฉยๆ ให้ Backend คุยกับ MongoDB
 - ลองฝึกการใช้การทำงานแบบ Asynchronous ใน JavaScript เช่นการใช้ async/await หรือการใช้ .then() หรือการใช้ Promise
