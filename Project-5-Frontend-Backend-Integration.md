@@ -97,7 +97,9 @@ if (!isReady) {
 
 ```
 ทุกอย่างก็จะกลับมาเหมือนเดิม
+
 7. **ลอง** จัด UI ให้เป็นตาราง หรือ การแสดงผลแบบที่ต้องการ และใส่ปุ่ม Delete ให้ในแต่ละ Record โดยอาจจะดึงจาก UI Library มาก็ได้ ตัวอย่างเช่น
+
 ```jsx
 <div>
               <h3 className='font-bold'>User List</h3>
@@ -139,3 +141,55 @@ if (!isReady) {
      <Button color='danger' onClick={()=>handleDeleteUser(eachUser?._id)}>ลบ</Button>
    </td>
 ```
+
+9. หยิบโค้ดใน Use Effect ออกมาเป็นเป็นฟังก์ชันใหม่ เพื่อเราจะได้ Reuse โค้ดได้ง่ายขึ้น โดยเราจะเริ่มจากตั้ง isReady เป็น false ก่อน
+```jsx
+ const getAllUser = () => {
+    setIsReady(false)
+    axios
+      .get("http://localhost:3001/api/user")
+      .then((res) => {
+        setUsers(res?.data?.rows);
+        setIsReady(true);
+        console.log("User ", res?.data?.rows);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+  };
+
+  useEffect(() => {
+    getAllUser();
+    return () => {};
+  }, []);
+```
+10. ปรับปรุงฟังก์ชันสำหรับการ Delete User ให้มีการส่ง DELETE ไปที่ Backend แล้วก็ Get อีกครั้ง
+```
+  const handleDeleteUser = (userId) => {
+    axios
+      .delete("http://localhost:3001/api/user/" + userId)
+      .then((res) => {
+        getAllUser();
+      })
+      .catch((error) => {
+        alert(error?.message);
+        console.error("Error", error?.message);
+      });
+  };
+
+```
+
+โค้ดในฝั่ง Backend
+```js
+router.delete("/:id", async (req, res) => {
+  console.log("Delete Users");
+  try {
+    const result = await User.findByIdAndDelete(req?.params?.id);
+    res.status(204).json(result);
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+```
+ผลเมื่อลบรายการที่ 5 ออกไป
+![image](https://user-images.githubusercontent.com/32357242/232958513-20750520-790f-4c29-9f08-949e8c4c2d41.png)
