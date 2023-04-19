@@ -96,3 +96,46 @@ if (!isReady) {
   }, []);
 
 ```
+ทุกอย่างก็จะกลับมาเหมือนเดิม
+7. **ลอง** จัด UI ให้เป็นตาราง หรือ การแสดงผลแบบที่ต้องการ และใส่ปุ่ม Delete ให้ในแต่ละ Record โดยอาจจะดึงจาก UI Library มาก็ได้ ตัวอย่างเช่น
+```jsx
+<div>
+              <h3 className='font-bold'>User List</h3>
+              <Table>
+                <thead>
+                  <tr>
+                    <th>ลำดับที่</th>
+                    <th>ชื่อ</th>
+                    <th>แผนก</th>
+                    <th>ดำเนินการ</th>
+                  </tr>
+                </thead>
+                {_.map(users, (eachUser, index) => (
+                  <tr>
+                    <td>{index + 1}</td>
+                    <td>{eachUser?.name}</td>
+                    <td>{eachUser?.department}</td>
+                    <td>
+                      <Button color='danger'>ลบ</Button>
+                    </td>
+                  </tr>
+                ))}
+              </Table>
+            </div>
+```
+จะได้ผลออกมาประมาณนี้
+![image](https://user-images.githubusercontent.com/32357242/232955005-ae3779fe-7409-4a76-9470-0466e087c8e5.png)
+
+8. สร้างฟังก์ชันเตรียมสำหรับการคลิกปุ่มและส่ง Parameter เป็น ID ของ Record เข้ามา
+```jsx
+ const handleDeleteUser = (userId)=>{
+    
+  }
+
+```
+และ
+```jsx
+  <td>
+     <Button color='danger' onClick={()=>handleDeleteUser(eachUser?._id)}>ลบ</Button>
+   </td>
+```
