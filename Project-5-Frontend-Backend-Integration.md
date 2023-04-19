@@ -193,3 +193,32 @@ router.delete("/:id", async (req, res) => {
 ```
 ผลเมื่อลบรายการที่ 5 ออกไป
 ![image](https://user-images.githubusercontent.com/32357242/232958513-20750520-790f-4c29-9f08-949e8c4c2d41.png)
+
+## ใช้ Environment Variable
+เนื่องจากเรามีการเขียน URL หลายครั้ง แล้ว Base URL มันเหมือนกันหมด มีความหมายถึง URL เหมือนกัน เราจะสร้างเป็น Environment Variable เพื่อสะดวกกับการใช้งาน และเราจะเปลี่ยนมันง่ายด้วย 
+
+11. สร้าง .env ไว้ใน root โฟลเดอร์ของ frontend โดยมีข้อจำกัดคือ Environment Variable ของ React จะต้องขึ้นต้นด้วย `REACT_APP` โดยเราจะสร้างว่า `REACT_APP_API_URL`
+![image](https://user-images.githubusercontent.com/32357242/232961284-a67e5434-f468-4803-82bf-c5a79daf4a89.png)
+
+```
+REACT_APP_API_URL=http://localhost:3001/api
+```
+จากนั้นเข้ามาเปลี่ยนโค้ดใน App.js จาก `"http://localhost:3001/api/user"` เป็น  \` ${process.env.REACT_APP_API_URL}/user \` หรือจะใช้ `process.env.REACT_APP_API_URL + '/user'` ก็ได้
+
+```
+  const getAllUser = () => {
+    setIsReady(false);
+    axios
+      .get(`${process.env.REACT_APP_API_URL}/user`)
+      .then((res) => {
+        setUsers(res?.data?.rows);
+        setIsReady(true);
+        console.log("User ", res?.data?.rows);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+  };
+
+```
+12. ทำการ Restart Development Server ในส่วนของ Frontend (Ctrl+C และ npm start ใหม่) แล้วลองดูผลลัพธ์
