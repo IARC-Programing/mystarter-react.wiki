@@ -18,4 +18,4 @@
 - [Project 4 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-4-Instruction-Basic-Express-Backend)
 
 ### Project 5 Frontend Backend Integration
-- [Project 5 Instruction](Project 5 Frontend Backend Integration)
+- [Project 5 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-5-Frontend-Backend-Integration)
