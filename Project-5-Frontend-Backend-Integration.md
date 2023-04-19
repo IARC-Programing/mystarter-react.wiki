@@ -75,3 +75,24 @@ if (!isReady) {
              ......
 
 ```
+ผลจะออกมาเป็นแบบนี้เพราะเรายังไม่มีการอัพเดท state ของ isReady
+![image](https://user-images.githubusercontent.com/32357242/232953724-59f42e53-8c60-4e5c-8297-20893735ddcf.png)
+
+6. ตั้งค่าให้ setIsReady เป็นtrue เมื่อมีการดึงข้อมูลมาได้แล้ว
+```jsx
+  useEffect(() => {
+    axios
+      .get("http://localhost:3001/api/user")
+      .then((res) => {
+        setUsers(res?.data?.rows);
+        setIsReady(true);
+        console.log("User ", res?.data?.rows);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+
+    return () => {};
+  }, []);
+
+```
