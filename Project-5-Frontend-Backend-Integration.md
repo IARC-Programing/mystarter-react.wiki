@@ -1,5 +1,6 @@
 ลองทำการเชื่อมต่อ Frontend กับ Backend ของเราให้ทำงานต่อเนื่องกันได้
 # 5.1 Backend Integration
+## Display พื้นฐาน
 1. ในหน้าแรก App.js ลองสร้างลิสต์ของผู้ใช้งาน โดยดึงข้อมูลจาก Backend เปลี่ยนการดึงข้อมูลจาก axios ทึ่เคยดึง starwarapi ให้เป็นการดึงไปที่ `/api/user`  ใน backend  เปลี่ยนชื่อสเตทเป็น `users` กับ `setUsers` เพื่อการสื่อความหมายที่ดียิ่งขึ้น เราตั้งของการ return ออกมา เราให้ลิสต์ของค่าอยู่ที่ .rows เราจะปรับโค้ดใน useEffect เป็นดังนี้
 ```jsx
 const [users, setUsers] = useState([]);
@@ -46,3 +47,31 @@ app.use(cors({}));
 ![image](https://user-images.githubusercontent.com/32357242/232951255-2249deb0-4b07-4338-8162-d5bec49ad83d.png)
 
 [โค้ดในขั้นตอนนี้](https://github.com/IARC-Programing/mystarter-react/tree/6a89538eecbc2ad3409b382dbd2b3fd20999d16c)
+
+## การทำ loading state
+เนื่องจากบางทีการโหลดข้อมูลเข้ามาอาจจะใช้เวลา มันอาจจะไม่เหมาะให้ผู้ใช้งานรอเฉยๆ สิ่งหนึ่งที่นิยมใช้กันคือการแสดง Loading 
+5. สร้าง state ขึ้นมาว่า ready หรือไม่
+```
+  const [isReady,setIsReady] = useState(false)
+```
+แล้วสร้างผลการ Return ออกมาใน 2 รูปแบบแทนที่เราจะ return ออกมาแบบเดียว เปลี่ยนเป็น ถ้า isReady เป็น false เราให้แสดงอย่างอื่น อาจจะไป Import Component ที่เป็น Loading หรือ Progress Bar มาก็ได้
+```jsx
+const [isReady, setIsReady] = useState(false);
+if (!isReady) {
+    return (
+      <div>
+        <LinearProgress />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <Topbar appTitle='IARC Devboard' />{" "}
+      <div className='min-h-screen'>
+        <div className='flex justify-center '>
+          <div className='lg:w-3/4'>
+            <Card>
+             ......
+
+```
