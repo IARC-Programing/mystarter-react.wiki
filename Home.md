@@ -20,7 +20,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ### Instruction and Code
 
-- Instruction: [Project-2-Instruction-Tailwind-CSS](Project-2-Instruction-Tailwind-CSS)
+- Instruction: [Project-2-Instruction-Tailwind-CSS](Project-2-Instruction-Tailwind-CSS,-Component-and-Layouting)
 - Code ตัวอย่าง: ในโฟลเดอร์ [02-tailwind](https://github.com/IARC-Programing/mystarter-react/02-tailwind) 
 
 ### Information
