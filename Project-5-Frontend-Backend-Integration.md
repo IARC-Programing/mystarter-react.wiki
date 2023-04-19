@@ -1,1 +1,48 @@
-f
+ลองทำการเชื่อมต่อ Frontend กับ Backend ของเราให้ทำงานต่อเนื่องกันได้
+# 5.1 Backend Integration
+1. ในหน้าแรก App.js ลองสร้างลิสต์ของผู้ใช้งาน โดยดึงข้อมูลจาก Backend เปลี่ยนการดึงข้อมูลจาก axios ทึ่เคยดึง starwarapi ให้เป็นการดึงไปที่ `/api/user`  ใน backend  เปลี่ยนชื่อสเตทเป็น `users` กับ `setUsers` เพื่อการสื่อความหมายที่ดียิ่งขึ้น เราตั้งของการ return ออกมา เราให้ลิสต์ของค่าอยู่ที่ .rows เราจะปรับโค้ดใน useEffect เป็นดังนี้
+```jsx
+const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:3001/api/user")
+      .then((res) => {
+        setUsers(res?.data?.rows);
+        console.log("User", res?.data?.rows);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+
+    return () => {};
+  }, []);
+```
+2.ลองดู Log จะพบว่ามีมันมีปัญหา Cross Origin Error เนื่องจากว่ามันมีนโยบายที่เรียกว่า CORS Policy ในการป้องกันไม่ให้บราวเซอร์เครื่องอื่น หรือ โดเมนอื่นเข้าถึงได้ อย่างตอนนี้ react เข้าผ่าน localhost:3000 ส่วนตัว backend เรารันอยู่ที่ localhost:3001 ซึ่งพวกนี้จะเกิดขึ้นตอนเรา Request บน Code ที่รันผ่าน Browser ตอนเราใช้แบบใส่ URL ไว้บน Address Bar เฉยๆ หรือบนโปรแกรมพวก postman หรืออื่นๆ มันจะไม่มีผล  เราจะต้องแก้ปัญหาโดยการอนุญาติให้เข้าถึงได้ โดยเบื้องต้นเราจะอนุญาติสำหรับทุกๆ endpoint ก่อน วิธีการทำคือ เข้าไปที่ backend 
+```shell
+cd backend
+npm install --save cors
+```
+จากนั้นในไฟล์ index.js ของ backend เราจะใส่
+```js
+const cors = require("cors");
+app.use(cors({}));
+```
+3. กลับมา Refresh ที่ Frontend อีกครั้ง จะพบว่าเราสามารถ Get ข้อมูลออกมาได้แล้ว
+![image](https://user-images.githubusercontent.com/32357242/232950553-558772be-ca41-45d6-b665-20e1a2396b8e.png)
+
+4. ทำการ map ข้อมูลที่อยู่ใน State ของ users มาแสดง โดยในที่นี้จะใช้ lodash.map (`_.map`) หรืออาจจะใช้ `users.map` ก็ได้
+```jsx
+  <div>
+    <h3 className='font-bold'>User List</h3>
+       {_.map(users, (eachUser, index) => (
+          <div>
+            {index + 1}. - {eachUser?.name}
+           </div>
+       ))}
+   </div>
+```
+ผลที่ได้จะออกมาประมาณนี้
+![image](https://user-images.githubusercontent.com/32357242/232951255-2249deb0-4b07-4338-8162-d5bec49ad83d.png)
+
+[โค้ดในขั้นตอนนี้](https://github.com/IARC-Programing/mystarter-react/tree/6a89538eecbc2ad3409b382dbd2b3fd20999d16c)
