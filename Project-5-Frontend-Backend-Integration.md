@@ -339,6 +339,7 @@ Input (หรือว่า TextField ใน MUI Material) ปกติจะ�
 จะพบว่า name ที่ใส่ใน <Controller /> จะไปเป็น key ใน data ที่ได้ออกมา
 19. เพิ่ม Form Element อื่นๆ เข้ามา อาจจะเป็น Text ด้วยกัน หรือว่าเป็นพวก Checkout เกิดอยู่
 ![image](https://user-images.githubusercontent.com/32357242/234078047-5529518b-7dfe-4b9b-b5a2-229ecfd4f919.png)
+
 ```jsx
  <form onSubmit={handleSubmit(handleCreateUser)}>
        <div>ชื่อ</div>
@@ -362,3 +363,23 @@ Input (หรือว่า TextField ใน MUI Material) ปกติจะ�
        </div>
      </form>
 ```
+20. ใส่ฟังก์ชันการเพิ่มใน handleCreateUser เพื่อนำข้อมูลนี้ส่งไปที่ Backend เพื่อให้ส่งไปที่ Backend แล้วเราจะ GET กลับมาอีกครั้งเพื่อให้ได้ข้อมูลใหม่มา
+```jsx
+const handleCreateUser = (data) => {
+    console.log("data", data);
+    setIsReady(false);
+    axios
+      .post(`${process.env.REACT_APP_API_URL}/user`, data)
+      .then((res) => {
+        axios.get(`${process.env.REACT_APP_API_URL}/user`).then((res) => {
+          setUsers(res?.data?.rows);
+          setIsReady(true);
+        });
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+  };
+```
+![image](https://user-images.githubusercontent.com/32357242/234080402-d0d0d1d6-f441-4c2e-a9b1-55b3f58b94db.png)
+
