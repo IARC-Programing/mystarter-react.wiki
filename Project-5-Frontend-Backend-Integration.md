@@ -247,4 +247,92 @@ REACT_APP_API_URL=http://localhost:3001/api
 ```
 npm install --save react-hook-form
 ```
-ในไฟล์ App.js ดึง `useForm()` จาก react-hook-form ออกมาจากนั้นนำ controller ออกมาจาก useForm
+ในไฟล์ App.js ดึง `useForm` และ `Controller` จาก react-hook-form ออกมาจากนั้นนำ `controller` ออกมาจาก useForm
+```jsx
+import { useForm,Controller } from "react-hook-form";
+
+function App(){
+  const { control } = useForm();
+  ...
+}
+```
+14. สร้าง Tag `<form></form>` เข้ามา แล้วเริ่มสร้าง Form Element สำหรับการรับชื่อ (attribute ชื่อ name) โดยเริ่มต้นจากการสร้างเป็น Component Controller ตั้งไว้ ใน Component ของ Controller จะมี attribute ที่จำเป็นต้องกรอก 3 ตัวอันได้แก่
+- name จะไปเป็น key ของค่า
+- control ต้องใส่ control object
+- render ใส่ HTML หรือ JSX Element สำหรับสร้างฟอร์มในการรับข้อมูล
+ ดังนี้ (ใน Return)
+```jsx
+  <div className='lg:w-3/4 '>
+            <div className='my-1 font-semibold text-lg'>เพิ่มพนักงานใหม่</div>
+            <Card>
+              <CardContent>
+                <form>
+                  <div>ชื่อ</div>
+                  <Controller
+                    name='name'
+                    control={control}
+                    render={({ field }) => (
+                      <Input {...field} placeholder='ชื่อพนักงาน' />
+                    )}
+                  />
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+```
+![image](https://user-images.githubusercontent.com/32357242/234075617-8198b882-ac62-4e91-a28d-6478db2d67e5.png)
+
+จะสังเกตุว่าใน render จะมีฟิลด์ที่ชื่อว่า field อยู่ ใน field จะมีสิ่งต่าง ๆ ได้แก่
+- onChange สำหรับเปลี่ยนค่าในฟอร์ม
+- value คือค่าที่อยู่ในฟอร์ม
+- defaultValue คือค่าเริ่มต้นของฟอร์ม
+
+เราจะใช้หลักการของ spread operator หรือที่เขียนว่า `...field` คือการเปลี่ยนแปลง เอา attribute ของ field มารวมกับ attribute หรือ props ของ Input 
+
+Input (หรือว่า TextField ใน MUI Material) ปกติจะมี attribute เช่น value, onChange, placeholder, defaultValue อยู่แล้ว ไม่ว่าจะ library ไหน ๆ การที่เรา spread operator ออกมา attribute จาก field ไม่ว่าจะเป็น onChnage, value,defaultValue จะไปชนกับ attribute ของ UI Component พอดี
+
+15. ใส่ปุ่มเข้ามา 1 ปุ่มภายใต้ form และตั้งให้เป็น type = summit
+```jsx
+ <form>
+                  <div>ชื่อ</div>
+                  <Controller
+                    name='name'
+                    control={control}
+                    render={({ field }) => (
+                      <Input {...field} placeholder='ชื่อพนักงาน' />
+                    )}
+                  />
+                  <div>
+                    <Button type="submit">บันทึก</Button>
+                  </div>
+                </form>
+```
+16. ใน useForm() ดึง attribute ออกมาอีกตัวคือ handleSubmit
+```jsx
+  const { control,handleSubmit } = useForm();
+```
+จากนั้นสร้างฟังก์ชันตัวหนึ่งที่มี Parameters 1 ตัว
+```jsx
+  const { control,handleSubmit } = useForm();
+
+   const handleCreateUser = (data) => {
+      console.log("data", data);
+  };
+```
+17. ใส่ attribute ใน <form> เพิ่ม onSubmit ขึ้นมา โดยโยนให้มันส่งมาที่ฟังก์ชัน `handleSubmit` ของ React Hook Form และให้ handleSubmit ส่งต่อไปที่ฟังก์ชัน handleCreateUser
+```jsx
+  <form onSubmit={handleSubmit(handleCreateUser)}>
+                  <div>ชื่อ</div>
+                  <Controller
+                    name='name'
+                    control={control}
+                    render={({ field }) => (
+                      <Input {...field} placeholder='ชื่อพนักงาน' />
+                    )}
+                  />
+                  <div>
+                    <Button type="submit">บันทึก</Button>
+                  </div>
+                </form>
+```
+
