@@ -241,3 +241,10 @@ REACT_APP_API_URL=http://localhost:3001/api
 
 ```
 # Create Form and Create Data
+ในการสร้างฟอร์มสำหรับการสร้างหรือแก้ไข Record เข้าไปใน Collection ของฐานข้อมูลนั้น มีหลายวิธี วิธีที่เป็นพื้นฐานที่สุดก็ตือ การใช้ state จับทุกๆ ครั้งที่มีการเปลี่ยนข้อความใน Text Box หรือ Form Element อื่น ๆ แต่มันจะมี Library ตัวหนึ่งที่สามารถจัดการได้ดียิ่งขึ้นก็คือ [React Hook Form](https://react-hook-form.com/) ใน React Hook Form ซึ่งก็เขียน 2 รูปแบบคือการเขียนแบบ Register และการเขียนแบบ Controller โดยในที่นี้จะสอนใช้แบบ Controller ก่อน 
+
+13. ลง Library ของ react-hook-form  แล้ว Import เข้ามาในไฟล์ App.js
+```
+npm install --save react-hook-form
+```
+ในไฟล์ App.js ดึง `useForm()` จาก react-hook-form ออกมาจากนั้นนำ controller ออกมาจาก useForm
