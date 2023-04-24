@@ -322,17 +322,43 @@ Input (หรือว่า TextField ใน MUI Material) ปกติจะ�
 17. ใส่ attribute ใน <form> เพิ่ม onSubmit ขึ้นมา โดยโยนให้มันส่งมาที่ฟังก์ชัน `handleSubmit` ของ React Hook Form และให้ handleSubmit ส่งต่อไปที่ฟังก์ชัน handleCreateUser
 ```jsx
   <form onSubmit={handleSubmit(handleCreateUser)}>
-                  <div>ชื่อ</div>
-                  <Controller
-                    name='name'
-                    control={control}
-                    render={({ field }) => (
-                      <Input {...field} placeholder='ชื่อพนักงาน' />
-                    )}
-                  />
-                  <div>
-                    <Button type="submit">บันทึก</Button>
-                  </div>
-                </form>
+      <div>ชื่อ</div>
+        <Controller
+         name='name'
+         control={control}
+         render={({ field }) => (
+             <Input {...field} placeholder='ชื่อพนักงาน' />
+         )}/>
+        <div>
+            <Button type="submit">บันทึก</Button>
+        </div>
+   </form>
 ```
-
+18. ลองพิมพ์ข้อมูลลงในฟอร์มแล้วกดปุ่ม **บันทึก** แล้วลองดู Log ที่มันเกิดขึ้น
+![image](https://user-images.githubusercontent.com/32357242/234077329-37c31a8e-8186-4fd9-9670-b43c0f6dd61f.png)
+จะพบว่า name ที่ใส่ใน <Controller /> จะไปเป็น key ใน data ที่ได้ออกมา
+19. เพิ่ม Form Element อื่นๆ เข้ามา อาจจะเป็น Text ด้วยกัน หรือว่าเป็นพวก Checkout เกิดอยู่
+![image](https://user-images.githubusercontent.com/32357242/234078047-5529518b-7dfe-4b9b-b5a2-229ecfd4f919.png)
+```jsx
+ <form onSubmit={handleSubmit(handleCreateUser)}>
+       <div>ชื่อ</div>
+       <Controller
+         name='name'
+         control={control}
+          render={({ field }) => (
+             <Input {...field} placeholder='ชื่อพนักงาน' />
+              )}
+        />
+       <div>แผนก</div>
+        <Controller
+           name='department'
+           control={control}
+           render={({ field }) => (
+           <Input {...field} placeholder='แผนก' />
+             )}
+       />
+       <div>
+          <Button type='submit'>บันทึก</Button>
+       </div>
+     </form>
+```
