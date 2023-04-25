@@ -71,89 +71,11 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - Instruction : [Project5 Instruction](Project-5-Frontend-Backend-Integration)
 - ในโฟลเดอร์ [05-front-back-integrate](https://github.com/IARC-Programing/mystarter-react/05-front-back-integrate/)
 
-
-## Project 8 Frontend and Backend
-
+## Project 6 Routing With React Router
 ### Instruction and Code
+- Instruction : [Project6 Instruction](Project-6-Routing)
+- ในโฟลเดอร์ [06-routing](https://github.com/IARC-Programing/mystarter-react/06-front-back-integrate/)
 
-- เชื่อมต่อ Frontend กับ Backend เข้าด้วยกัน ลองยิง Request อาจจะเริ่มจาก GET จาก Frontend ไปที่ตัว Backend โดยใช้ axios หรือ library ตัวอื่นๆ ก็ได้
-- ลองดูปัญหาที่จะเกิดขึ้นในเรื่องของ CORS และทำยังไงให้ Backend สามารถอนุญาติให้ทำงานกับ Frontend ได้ โดยไม่ติด CORS
-- ลองเอาบางส่วนของ Backend API URL มาอยู่ในรูปแบบของ Config ไฟล์ ไม่ว่าจะเป็นไฟล์ .js ที่เก็บ config ไฟล์ json แล้วนำข้อมูลจาก config ตัวนี้ไปใช้ เพื่อลดการเขียนโค้ดซ้ำ หรือใส่ Hard Code มาเกินไป
-- ลองเอา URL ตัวนี้มาใส่ใน environment variable file หรือ .env อาจจะใช้ .env เดี่ยว หรือใช้ .env.development, .env.production
-
-### Information
-
-- [Axios](https://github.com/axios/axios)
-- [Environment Variable - Create React App](https://create-react-app.dev/docs/adding-custom-environment-variables)
-
-## Project 9 React-Hook-Form
-
-### Instruction and Code
-
-- ลองใช้ React Hook Form กับการสร้างฟอร์ม และ การ POST ข้อมูลไปเก็บไว้ใน Database
-- การเอา Form Component จาก Library ง่าย ๆ เช่น rebass, reactstrap, headless ui, chakra-ui หรือ อาจจะเขียน Form Component เอง
-- การลงแบบ Controlled Form เช่น MUI (แนะนำ),Joy UI, Mantine, AntD ใน Project
-- การทำ Controlled Form โดยใช้ MUI กับ React Hook Form
-
-  ```jsx
-  import { useForm, Controller } from "react-hook-form";
-  import { TextField } from "@mui/materials";
-  export default function App() {
-    const { handleSubmit, control } = useForm();
-
-    return (
-      <div>
-        <Controller
-          name='remark'
-          control={control}
-          defaultValue={manufacturingOrder?.remark || ""}
-          rules={{ required: false }}
-          render={({ field }) => (
-            <TextField
-              {...field}
-              label='หมายเหตุ'
-              fullWidth
-              size={"small"}
-              rows={3}
-              multiline={true}
-              helperText={errors.detail && "กรุณาใส่ข้อมูล"}
-            />
-          )}
-        />
-      </div>
-    );
-  }
-  ```
-
-### Information
-
-- [React Hook Form](https://react-hook-form.com/get-started#Registerfields)
-- [MUI](https://mui.com/)
-- [Mantine](https://mantine.dev/)
-- [AntD](https://ant.design/docs/react/introduce/)
-- [Useful Resource from Resource.fyi](https://resource.fyi/category/ui-libraries)
-- [Awesome React Component](https://github.com/brillout/awesome-react-components)
-
-## Project 10 Frontend Structure
-
-### Instruction and Code
-
-- ลองหา React template มาเขียนดู เพราะว่าเขาจะวางโครงสร้างในส่วนของ Source Code ต่างๆ รวมถึง Design System ไว้แล้ว แนะนำว่าลองหาที่เป็น Tailwind CSS เลยหรือจะเป็นพวก Bootstrap ก็ได้
-- ลองปรับการวาง Folder Stucture ของเราให้เป็นคล้าย ๆ ใน Template หรือเราเอา Template ตั้ง แล้ว Implement โค้ดของเราใน Template ก็ได้
-
-### Information
-
-- [Creative Tim](https://www.creative-tim.com/templates/free)
-- [UI Deck Free](https://uideck.com/templates/resume-react/)
-- [Colorlib](https://colorlib.com/wp/free-react-templates/)
-- [35+ Free React templates and themes - in Dev.to](https://dev.to/davidepacilio/35-free-react-templates-and-themes-32ci)
-
-## Project 11 Backend Structure
-
-### Instruction and Code
-
-- ลองจัดโค้ดส่วนของ Backend ให้อยู่ในรูปแบบที่ดี การแยกโค้ดออกมาเป็นโฟลเดอร์ต่าง ๆ เช่น constants,controller,models,routes,service
-- ดูตัวอย่างในโฟลเดอร์ [08-BE-Structure](08-BE-Structure)
 
 ## Project 12 Basic React Context
 
