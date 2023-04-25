@@ -34,4 +34,265 @@ return (
 ## ทำ React Router ให้เป็นตัวหลักของโปรเจกต์
 3. สร้างโฟลเดอร์ views อยู่ใน frontend/src ทำหน้าที่เก็บ Logic ในหน้าต่างๆ เราจะสร้าง 3 หน้าใหญ่ๆ ก่อนคือ รายการพนักงาน เพิ่มพนักงาน และ รายละเอียดพนักงาน โดยตอนนี้เรามีรายการพนักงานกับเพิ่มพนักงานแล้ว แต่ยังอยู่ในหน้าเดียวกัน ส่วนรายละเอียดพนักงานไว้ทำทีหลัง  เราจะแยกออกมันเป็นหลายๆ หน้า 
 4. ในโฟลเดอร์ views สร้างไฟล์ `UserList.js` ขึ้นมา (ชื่อไฟล์ตั้งเป็น Parcel Case) แล้วย้าย Logic จาก App.js ในส่วนของการแสดงตารางไปที่ UserList.js
-<script src="https://gist.github.com/theethawat/3082cfa36ab25d218d7078f61dfd8f13.js"></script>
+ตัวอย่างเช่น 
+```jsx
+import React, { useState, useEffect } from "react";
+import {
+  Button,
+  Card,
+  CardContent,
+  Input,
+  LinearProgress,
+  Table,
+} from "@mui/joy";
+import axios from "axios";
+import _ from "lodash";
+
+function CreateUser() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [users, setUsers] = useState([]);
+  const [isReady, setIsReady] = useState(false);
+
+  const getAllUser = () => {
+    setIsReady(false);
+    axios
+      .get(`${process.env.REACT_APP_API_URL}/user`)
+      .then((res) => {
+        setUsers(res?.data?.rows);
+        setIsReady(true);
+        console.log("User ", res?.data?.rows);
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+  };
+
+  useEffect(() => {
+    getAllUser();
+    return () => {};
+  }, []);
+
+  const handleDeleteUser = (userId) => {
+    axios
+      .delete(`${process.env.REACT_APP_API_URL}/user/${userId}`)
+      .then((res) => {
+        getAllUser();
+      })
+      .catch((error) => {
+        alert(error?.message);
+        console.error("Error", error?.message);
+      });
+  };
+
+  if (!isReady) {
+    return (
+      <div>
+        <LinearProgress />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className='min-h-screen'>
+        <div className='flex justify-center  flex-wrap'>
+          <div className='lg:w-3/4'>
+            <Card>
+              <CardContent>
+                <div>Search Box</div>
+                <Input
+                  placeholder='Input Some Search Word'
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <div>
+                  You Search <span className='text-blue-500'>{searchTerm}</span>
+                </div>
+              </CardContent>
+            </Card>
+            <div>
+              <h3 className='font-bold'>User List</h3>
+              <Table>
+                <thead>
+                  <tr>
+                    <th>ลำดับที่</th>
+                    <th>ชื่อ</th>
+                    <th>แผนก</th>
+                    <th>ดำเนินการ</th>
+                  </tr>
+                </thead>
+                {_.map(users, (eachUser, index) => (
+                  <tr>
+                    <td>{index + 1}</td>
+                    <td>{eachUser?.name}</td>
+                    <td>{eachUser?.department}</td>
+                    <td>
+                      <Button
+                        color='danger'
+                        onClick={() => handleDeleteUser(eachUser?._id)}
+                      >
+                        ลบ
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </Table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CreateUser;
+```
+และสร้างไฟล์ CreateUser.js
+```jsx
+import React, { useState } from "react";
+import { Button, Card, CardContent, Input, LinearProgress } from "@mui/joy";
+import axios from "axios";
+import { useForm, Controller } from "react-hook-form";
+
+function CreateUser() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isReady, setIsReady] = useState(true);
+  const { control, handleSubmit } = useForm();
+
+  const handleCreateUser = (data) => {
+    console.log("data", data);
+    setIsReady(false);
+    axios
+      .post(`${process.env.REACT_APP_API_URL}/user`, data)
+      .then((res) => {
+        axios.get(`${process.env.REACT_APP_API_URL}/user`).then((res) => {
+          setIsReady(true);
+        });
+      })
+      .catch((error) => {
+        console.error("Error", error?.message);
+      });
+  };
+
+  if (!isReady) {
+    return (
+      <div>
+        <LinearProgress />
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className='min-h-screen'>
+        <div className='flex justify-center  flex-wrap'>
+          <div className='lg:w-3/4 '>
+            <div className='my-1 font-semibold text-lg'>เพิ่มพนักงานใหม่</div>
+            <Card>
+              <CardContent>
+                <form onSubmit={handleSubmit(handleCreateUser)}>
+                  <div>ชื่อ</div>
+                  <Controller
+                    name='name'
+                    control={control}
+                    render={({ field }) => (
+                      <Input {...field} placeholder='ชื่อพนักงาน' />
+                    )}
+                  />
+                  <div>แผนก</div>
+                  <Controller
+                    name='department'
+                    control={control}
+                    render={({ field }) => (
+                      <Input {...field} placeholder='แผนก' />
+                    )}
+                  />
+                  <div>
+                    <Button type='submit'>บันทึก</Button>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+          <div className='lg:w-3/4'>
+            <Card>
+              <CardContent>
+                <div>Search Box</div>
+                <Input
+                  placeholder='Input Some Search Word'
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <div>
+                  You Search <span className='text-blue-500'>{searchTerm}</span>
+                </div>
+              </CardContent>
+            </Card>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default CreateUser;
+
+```
+และเราจะมีไฟล์ที่มีโครงสร้างอย่างนี้
+![image](https://user-images.githubusercontent.com/32357242/234167889-86ede91d-65c6-4a80-a9e4-2a5597483037.png)
+
+App.js ก็จะเหลือประมาณนี้
+```jsx
+import React from "react";
+
+import { Routes, Route } from "react-router";
+import { BrowserRouter } from "react-router-dom";
+
+import Footer from "./Components/Footer";
+import Topbar from "./Components/Topbar";
+
+function App() {
+  return (
+    <div>
+      <Topbar appTitle='IARC Devboard' />{" "}
+      <BrowserRouter basename='/'>
+        <Routes>
+          <Route path='/' element={<div>home</div>} />
+          <Route path='/hi' element={<div>hi</div>} />
+        </Routes>
+      </BrowserRouter>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
+
+```
+5. Import File ทั้ง 2 Files ใน View เข้ามาที่ App.js และมาเติมเต็ม Router ของเรา โดยเราเอา path='/' ชี้ไปที่รายการพนักงานทุกคน ส่วน '/create' ไปที่ CreateUser
+```jsx
+import React from "react";
+
+import { Routes, Route } from "react-router";
+import { BrowserRouter } from "react-router-dom";
+
+import Footer from "./Components/Footer";
+import Topbar from "./Components/Topbar";
+
+function App() {
+  return (
+    <div>
+      <Topbar appTitle='IARC Devboard' />{" "}
+      <BrowserRouter basename='/'>
+        <Routes>
+          <Route path='/' element={<div>home</div>} />
+          <Route path='/hi' element={<div>hi</div>} />
+        </Routes>
+      </BrowserRouter>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;
+```
+6. ลองเปลี่ยนคำที่หลัง Address Bar ปรับปรุงแล้วดูผล
