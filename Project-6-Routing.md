@@ -379,4 +379,21 @@ export default DetailUser;
 ![image](https://user-images.githubusercontent.com/32357242/234178795-75c14fa0-396c-4236-aad6-5ecd991ab729.png)
 
 13. สร้าง useEffect ทำหน้าที่การไปหาข้อมูล User คนเดียวออกมา โดยใช้ findOne หรือส่ง GET พร้อมกับ id ไปยัง Backend
+```
+const params = useParams();
+  const [isReady, setIsReady] = useState(false);
+  const [data, setData] = useState({});
 
+  useEffect(() => {
+    axios
+      .get(`${process.env.REACT_APP_API_URL}/user/${params.id}`)
+      .then((res) => {
+        setData(res.data);
+        setIsReady(true);
+      });
+
+    return () => {};
+  }, [params]);
+```
+
+เราก็สามารถเอา data มาใช้แสดงข้อมูลต่าง ๆ ได้
