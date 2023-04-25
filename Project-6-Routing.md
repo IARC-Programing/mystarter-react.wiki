@@ -326,3 +326,38 @@ return <div>
 
 ```
 8. ลองบันทึก และลองคลิกเพื่อเปลี่ยนไปแต่ละหน้าดู
+## การใช้ Route Parameters
+9. สร้างหน้าสำหรับทำรายละเอียดพนักงาน โดยเราจะสร้างว่า DetailUser.js ใน views แล้ว import เข้าไปที่ App.js
+```jsx
+import React from "react";
+
+function DetailUser() {
+  return <div>DetailUser</div>;
+}
+
+export default DetailUser;
+
+```
+สร้างเป็น Route ตัวหนึ่ง ซึ่งมี Path ที่มีลักษณะเป็น variable ด้วย โดยเมื่อเราเขียน : ไว้ด้านหน้าฟิลด์ไหน มันจะกลายเป็นตัวแปรทันที เช่น /:variableName จะเป็นตัวแปรชื่อ variableName โดยในที่นี้เราจะทำเป็นตัวแปรชื่อ id ใน Route ของ DetailUser  โดยมี Path เป็น `/detail/:id`
+```jsx
+     <Route path='/detail/:id' element={<DetailUser />} />
+```
+จากนั้นถ้าเรามาที่หน้า detail เฉยๆ มันจะไม่ได้มาที่ Route ของเรา
+![image](https://user-images.githubusercontent.com/32357242/234175753-42824f6d-0880-405a-97c9-45d28384c0a6.png)
+ขณะที่เมื่อเราใส่ ID เป็นอะไรสักอย่าง ก็จะออกมาที่หน้า Detail User
+![image](https://user-images.githubusercontent.com/32357242/234175900-69519466-9a78-4e73-aef2-2ef4e9c6571b.png)
+
+10. ใส่ลิงค์ รายละเอียดไปที่ตารางของ User List และใส่ลิงค์ <Link> ที่เอามาจาก react-router-dom มาครอบ Button อีกที โดยในลิงค์เราส่ง ID ไปด้วย
+```jsx
+import { Link } from "react-router-dom";
+```
+```jsx
+   <Link to={`/detail/${eachUser?._id}`}>
+       <Button>รายละเอียด</Button>
+   </Link>
+```
+ 
+![image](https://user-images.githubusercontent.com/32357242/234177985-43dee991-6b2e-4c70-8a7c-759afbb75346.png)
+
+
+ 11. คลิกปุ่มรายละเอียด เราจะมีหน้า Detail User ที่มี path parameter id ตามที่เราส่งมา
