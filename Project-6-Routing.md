@@ -280,15 +280,15 @@ import Topbar from "./Components/Topbar";
 
 function App() {
   return (
-    <div>
-      <Topbar appTitle='IARC Devboard' />{" "}
+   <div>
       <BrowserRouter basename='/'>
+        <Topbar appTitle='IARC Devboard' />{" "}
         <Routes>
-          <Route path='/' element={<div>home</div>} />
-          <Route path='/hi' element={<div>hi</div>} />
+          <Route path='/create' element={<CreateOneUser />} />
+          <Route path='/' element={<UserList />} />
         </Routes>
+        <Footer />
       </BrowserRouter>
-      <Footer />
     </div>
   );
 }
@@ -296,3 +296,33 @@ function App() {
 export default App;
 ```
 6. ลองเปลี่ยนคำที่หลัง Address Bar ปรับปรุงแล้วดูผล
+
+## การลิ้งค์ระหว่าง Route 
+7. เข้าไปใน Component ของ NavBar แล้วไปใส่ลิงค์ไปยังหน้าต่าง ๆ แล้วเปลี่ยน tag a href เป็น <Link to=""></Link>
+```jsx
+import { Link } from "react-router-dom";
+
+function TopBar(){
+return <div>
+ <li>
+                <Link
+                  to='/'
+                  className='block py-2 pl-3 pr-4 text-white bg-blue-700 rounded md:bg-transparent md:text-blue-700 md:p-0 md:dark:text-blue-500'
+                  aria-current='page'
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to='/create'
+                  className='block py-2 pl-3 pr-4 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent dark:border-gray-700'
+                >
+                  Create User
+                </Link>
+              </li>
+</div>
+}
+
+```
+8. ลองบันทึก และลองคลิกเพื่อเปลี่ยนไปแต่ละหน้าดู
