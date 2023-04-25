@@ -360,4 +360,23 @@ import { Link } from "react-router-dom";
 ![image](https://user-images.githubusercontent.com/32357242/234177985-43dee991-6b2e-4c70-8a7c-759afbb75346.png)
 
 
- 11. คลิกปุ่มรายละเอียด เราจะมีหน้า Detail User ที่มี path parameter id ตามที่เราส่งมา
+11. คลิกปุ่มรายละเอียด เราจะมีหน้า Detail User ที่มี path parameter id ตามที่เราส่งมา
+12. ใน DetailUser ดึงพารามิเตอร์ `useParams` ออกมาจาก react-router หรือ react-router-dom ก็ได้ สร้างตัวแปร params จาก useParams() จากนั้นลอง console.log params ออกมา
+```jsx
+import React from "react";
+import { useParams } from "react-router";
+
+function DetailUser() {
+    const params = useParams();
+
+    console.log("params", params);
+  return <div>DetailUser</div>;
+}
+
+export default DetailUser;
+```
+จะเห็น parameter ต่างๆ ลิสต์ออกมา โดยของเรา เราจะมีตัวเดียว ก็คือ id ซึ่งจะเป็น id ตัวเดียวกันกับที่ปรากฏบน Address bar ด้านบน
+![image](https://user-images.githubusercontent.com/32357242/234178795-75c14fa0-396c-4236-aad6-5ecd991ab729.png)
+
+13. สร้าง useEffect ทำหน้าที่การไปหาข้อมูล User คนเดียวออกมา โดยใช้ findOne หรือส่ง GET พร้อมกับ id ไปยัง Backend
+
