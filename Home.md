@@ -74,7 +74,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ## Project 6 Routing With React Router
 ### Instruction and Code
 - Instruction : [Project6 Instruction](Project-6-Routing)
-- ในโฟลเดอร์ [06-routing](https://github.com/IARC-Programing/mystarter-react/06-front-back-integrate/)
+- ในโฟลเดอร์ [06-routing](https://github.com/IARC-Programing/mystarter-react/06-routing/)
 
 
 ## Project 12 Basic React Context
