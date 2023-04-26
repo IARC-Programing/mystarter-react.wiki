@@ -19,3 +19,6 @@
 
 ### Project 5 Frontend Backend Integration
 - [Project 5 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-5-Frontend-Backend-Integration)
+
+### Project 6 Routing
+- [Project 6 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-6-Routing)
