@@ -17,7 +17,7 @@ const [cart,setCart] = useState([])
           เพิ่ม
       </Button>
 ```
-3. สร้างลิสต์ของสินค้าที่อยู่ในตะกร้าและสร้างปุ่มลบ โดยเราจะเอา Index ออกมาด้วย
+3. สร้างลิสต์ของสินค้าที่อยู่ในตะกร้าและสร้างปุ่มลบ โดยเราจะเอา Index ออกมาด้วย โดยใน `_.map` จะมี index ออกมาให้ เป็น parameter ที่ 2 เสมอ 
 ```jsx
  <div>
           <div>สินค้าในตะกร้า</div>
@@ -78,3 +78,42 @@ const [cart,setCart] = useState([])
 ``` 
 7. จัด UI ต่างๆ ให้สวยงาม
 
+## การเปลี่ยนให้ Payload ของการ Push เพื่อให้เก็บจำนวนที่เลือก
+
+สมมติว่าเรากดเพิ่ม ที่สินค้า หรือ Object เดิม ซ้ำ 2 ครั้ง จะพบว่าสินค้านั้น จะขึ้นมา 2 Record ซึ่งก็ไม่ได้ผิด แต่เราจะพัฒนาให้ดีขึ้น เพื่อให้ระบบมันบันทึกเป็นสินค้าเดียว แต่จำนวนเป็น 2 เราจะดำเนินการดังต่อไปนี้
+
+1. เราจะปรับ Payload ของตัวที่เราจะ Push เข้าไป แทนที่เราใช้ product ทั้งตัวไปเป็น object ตัวใหม่
+```jsx
+    <Button
+      size="sm"
+     color="primary"
+     onClick={() => {
+          cart.push({ product:each,quantity:1 })
+          setCart(cart)
+          console.log(cart)
+          setRerender(!rerender)
+  }}>
+      เพิ่ม
+    </Button>
+``` 
+โดย จากเดิมเป็นเพียง each อย่างเดียว ตอนนี้เป็น `{product:each, quantity:1}` ดังรูป
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/e470078b-c92a-473f-856d-b2553482ad79)
+
+2. เราต้องเปลี่ยนการแสดงผล ที่จากเดิมเราแสดงชื่อ Product จาก `each.name` ได้เลย เป็น `each.product.name` เพราะตอนนี้ข้อมูลของ Product ได้เข้าไปอยู่ใน attribute ที่ชื่อ product ไปแล้ว
+```jsx
+ <div>
+          <div>สินค้าในตะกร้า</div>
+          {_.map(cart, (each, index) => (
+            <div>
+              {each?.product?.name}{' '}
+              <Button color="danger" onClick={() => {
+                  cart.splice(index, 1)
+                 setCart(cart)
+                 setRerender(!rerender)}}>
+                ลบ
+              </Button>
+            </div>
+          ))}
+        </div>
+```
+3.
