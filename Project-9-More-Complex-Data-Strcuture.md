@@ -16,7 +16,7 @@
 <details>
 <summary>เฉลย</summary>
 
-```
+```js
 const mongoose = require('mongoose');
 
 const Order = new mongoose.Schema(
@@ -35,9 +35,71 @@ const Order = new mongoose.Schema(
 );
 
 
-module.exports = mongoose.model('Order');
+module.exports = mongoose.model('Order',Order);
 
 ```
 </details>
 
-2. 
+2. สร้าง routes สำหรับ order โดยสร้างในโฟลเดอร์ routes โดยเป็น routes ทั้วไป คล้ายๆ กับ routes ตัวอื่นๆ
+<details>
+<summary>เฉลย</summary>
+```js
+const express = require('express');
+const Order = require('../models/Order');
+
+const router = express.Router();
+
+router.get('/', async (req, res) => {
+  try {
+    const results = await Order.find({});
+    res.status(200).json({ rows: results });
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+router.get('/:id', async (req, res) => {
+  try {
+    const result = await Order.findById(req.params.id);
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+router.put('/:id', async (req, res) => {
+  try {
+    await Order.findByIdAndUpdate(req.params.id, {
+      $set: req.body,
+    });
+    res.json({ success: true });
+  } catch (error) {
+    res.status(400).json({ err: error });
+  }
+});
+router.post('/', async (req, res) => {
+  try {
+    const newValue = new Order(req.body);
+    await newValue.save({});
+    res.json(newValue);
+  } catch (error) {
+    res.status(401).json({ err: error });
+  }
+});
+router.delete('/:id', async (req, res) => {
+  try {
+    await Order.findByIdAndDelete(req?.params.id);
+    res.status(204).send({ success: true });
+  } catch (error) {
+    res.status(400).json({ err: error });
+  }
+});
+
+module.exports = router;
+
+```
+</details>
+
+3. Import เข้าไปในไฟล์ index.js แล้วเขียน routes โยงไปที่ order 
+```js
+router.use('/order', orderRouter);
+```
+4. ทดสอบการเรียน API อาจผ่านทาง Postman หรือ อื่นๆ ว่า API สามารถทำงานได้ถูกต้อง
