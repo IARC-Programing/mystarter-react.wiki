@@ -89,21 +89,36 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 - Instruction : [Project9 Instruction](Project-9-More-Complex-Data-Strcuture)
 
-## Project 12 Basic React Context
+## Project 10 Integrate Redux to React
 
-## Project 13 Integrate Redux to React
+## Project 11 Full CRUD with React-Redux
 
-## Project 14 Full CRUD with React-Redux
+## Project 12 Basic MongoDB Aggregation Pipeline
 
-## Project 15 Protect Your Backend and Basic Concept of Authentication and Token
+## Project 13 Create Pagination
 
-## Project 16 Building your project
+## Project 14 Visualize your data
 
-## Project 17 Basic Deployment and Container Deployment
+## Project 15 Reporting Your Document
 
-## Project 18 Workflow Deployment and CI/CD
+## Project 16 Protect Your Backend and Basic Concept of Authentication and Token
 
-## Project 19 Download IARC Theme and play with it
+## Project 17 Make Program Generalization (Advance 🔥)
+
+## Project 18 Your first Pivot Table (Advance 🔥)
+
+## Project 19 Mixing up the data structure (Advance 🔥)
+
+## Project 20 Upload Your Files (Advance 🔥)
+
+## Project 21 Import data from Excel and CSV file (Advance 🔥)
+
+## Project 22 Export your Excel or CSV file (Advance 🔥)
+
+## Project 23 Basic Deployment and Container Deployment
+
+## Project 24 Workflow Deployment and CI/CD
+
 
 <hr/>
-With 💖, Create at 2022 from Intelligent Automation Reserach Center
+With 💖, Create at 2022-24 from Intelligent Automation Research Center & Intelligent Automation Engineering Center
