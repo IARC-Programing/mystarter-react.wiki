@@ -89,13 +89,13 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 - Instruction : [Project9 Instruction](Project-9-More-Complex-Data-Strcuture)
 
-## Project 10 Integrate Redux to React
+## Project 10 Basic MongoDB Aggregation Pipeline
 
-## Project 11 Full CRUD with React-Redux
+## Project 11 Create Pagination
 
-## Project 12 Basic MongoDB Aggregation Pipeline
+## Project 12 Integrate Redux to React
 
-## Project 13 Create Pagination
+## Project 13 Full CRUD with React-Redux
 
 ## Project 14 Visualize your data
 
