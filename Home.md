@@ -81,8 +81,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ## Project 8 Create Array Carts
 ### Instruction and Code
-- Instruction : [Project8 Instruction](Project-8-Carts)
-
+- Instruction : [Project8 Instruction](Project-8-Array-of-Carts)
 ## Project 12 Basic React Context
 
 ## Project 13 Integrate Redux to React
