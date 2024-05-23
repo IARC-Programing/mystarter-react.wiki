@@ -118,4 +118,71 @@ router.use('/order', orderRouter);
 ```jsx
   <Button onClick={() => handlePurchase()}>สั่งซื้อ</Button>
 ```
-2. เขียน Function `handlePurchase` เพื่อส่งข้อมูลผ่าน POST API ไปยัง Backend
+2. เขียน Function `handlePurchase` เพื่อส่งข้อมูลผ่าน POST API ไปยัง Backend โดยลองดูให้ key ของเราที่เราจะ POST เข้าไปตรงกับใน Schema ของ Backend เช่น ใน Backend ใช้ products เก็บ Array เราก็ต้องทำอย่างนั้น
+<details>
+  <summary>เฉลย</summary>
+```jsx
+const handlePurchase = () => {
+    axios
+      .post(`${process.env.REACT_APP_API_URL}/order`, {
+        products: cart,
+        date: new Date(),
+      })
+      .then(() => {
+        alert('สำเร็จ')
+      })
+      .catch((err) => {
+        alert(`Error ${err}`)
+      })
+  }
+```
+</details>
+3. ลองปรับปรุง Model ให้มีการเก็บข้อมูลต่าง ๆ มากขึ้น เช่น เก็บข้อมูลชื่อลูกค้า เบอร์โทรลูกค้า ต่างๆ ได้ตามต้องการ แล้วใส่ฟอร์มประกอบไปด้วย เพื่อให้ใส่ข้อมูลเหล่านี้ ตามที่ต้องการ
+
+<details>
+  <summary>เฉลย</summary>
+ในส่วนของ Backend สามารถที่จะเพิ่มโมเดลได้ตามต้องการ ตัวอย่างไอเดียเข่น
+```js
+const Order = new mongoose.Schema(
+  {
+    date: Date,
+    products: [
+      {
+        product: { type: mongoose.Types.ObjectId, ref: 'Product' },
+        quantity: Number,
+      },
+    ],
+   customer_name: String,
+   tel: String,
+  },
+  {
+    timestamps: true,
+  },
+);
+```
+ส่วนใน Frontend อาจจะใช้ react-hook-form มาช่วยอีกทีได้
+```jsx
+   //ส่วนเดิมของโปรแกรม
+  import { useForm,Controller } from 'react-hook-form'
+
+  const { control, handleSubmit } = useForm()
+
+  const handlePurchase = (data) => {
+    axios
+      .post(`${process.env.REACT_APP_API_URL}/order`, {
+        ...data,
+        products: cart,
+        date: new Date(),
+      })
+      .then(() => {
+        alert('สำเร็จ')
+      })
+      .catch((err) => {
+        alert(`Error ${err}`)
+      })
+  }
+
+```
+ในส่วนของ UI
+
+</details>
