@@ -116,4 +116,34 @@ const [cart,setCart] = useState([])
           ))}
         </div>
 ```
-3.
+3. เพิ่มเงื่อนไข ถ้าหากเจอ Product ชิ้นเดิม ให้บวก quantity เพิ่มอีก 1 โดยเราจะหาว่า Product นั้นเป็น Product ชิ้นเดิมมั้ย ด้วยการใช้ `_.find()` เป็นตัวช่วย ก่อนที่เราจะเพิ่ม โดยเราจะสร้างตัวแปรสำหรับเก็บผลการค้นหามาก่อน
+```jsx
+    <Button
+      size="sm"
+     color="primary"
+     onClick={() => {
+         const selectedProduct = _.find()
+          cart.push({ product:each,quantity:1 })
+          setCart(cart)
+          console.log(cart)
+          setRerender(!rerender)
+  }}>
+      เพิ่ม
+    </Button>
+``` 
+4. ใน Find จะคล้ายกับการ Map เราสามารถกระจายข้อมูลออกมา แล้วใส่เงื่อนไขได้ โดยเราจะใช้เงื่อนไขที่ Product ID เท่ากันกับ Product ที่เราจะใส่ไปใหม่
+```jsx
+    <Button
+      size="sm"
+     color="primary"
+     onClick={() => {
+         const selectedProduct = _.find(cart, eachProductInCard => eachProductInCard?.product?._id === each?._id)
+          cart.push({ product:each,quantity:1 })
+          setCart(cart)
+          console.log(cart)
+          setRerender(!rerender)
+  }}>
+      เพิ่ม
+    </Button>
+``` 
+
