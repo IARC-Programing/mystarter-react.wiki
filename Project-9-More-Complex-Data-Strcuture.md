@@ -14,7 +14,8 @@
     ],
  ```
 <details>
-  <summary>เฉลย</summary>
+<summary>เฉลย</summary>
+
 ```
 const mongoose = require('mongoose');
 
@@ -37,7 +38,6 @@ const Order = new mongoose.Schema(
 module.exports = mongoose.model('Order');
 
 ```
-
 </details>
 
 2. 
