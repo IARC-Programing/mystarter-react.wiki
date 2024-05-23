@@ -22,3 +22,14 @@
 
 ### Project 6 Routing
 - [Project 6 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-6-Routing)
+
+### Project 7 Search with react
+- [Project 7 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-7-Search)
+
+
+### Project 8 Pushing the Array
+- [Project 8 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-8-Array-of-Carts)
+
+
+### Project 9 More complex data structure
+- [Project 9 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-9-More-Complex-Data-Strcuture)
