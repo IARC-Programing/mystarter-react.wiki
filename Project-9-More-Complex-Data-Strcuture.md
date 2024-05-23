@@ -41,8 +41,10 @@ module.exports = mongoose.model('Order',Order);
 </details>
 
 2. สร้าง routes สำหรับ order โดยสร้างในโฟลเดอร์ routes โดยเป็น routes ทั้วไป คล้ายๆ กับ routes ตัวอื่นๆ
+
 <details>
-<summary>เฉลย</summary>
+   <summary>เฉลย</summary>
+
 ```js
 const express = require('express');
 const Order = require('../models/Order');
