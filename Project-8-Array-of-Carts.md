@@ -197,3 +197,20 @@ const [cart,setCart] = useState([])
       เพิ่ม
     </Button>
 ``` 
+7. ลองแสดงปริมาณที่เพิ่มเข้าไป
+```jsx
+ <div>
+          <div>สินค้าในตะกร้า</div>
+          {_.map(cart, (each, index) => (
+            <div>
+              {each?.product?.name}{' '} ปริมาณ {each?.quantity}
+              <Button color="danger" onClick={() => {
+                  cart.splice(index, 1)
+                 setCart(cart)
+                 setRerender(!rerender)}}>
+                ลบ
+              </Button>
+            </div>
+          ))}
+        </div>
+```
