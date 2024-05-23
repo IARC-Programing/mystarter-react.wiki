@@ -146,4 +146,10 @@ const [cart,setCart] = useState([])
       เพิ่ม
     </Button>
 ``` 
+ถ้าไม่เข้าใจลองมองจากรูป สมมติว่า ในขณะนี้ก่อนที่เราจะ push เข้าไป  เรากำลังจะกด Productชิ้นที่ 2 ในขณะที่ใน Cart มี product 3 ตัว
+
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/23b76224-a613-4cef-a32e-b82a906ba539)
+
+ในการใช้ Find มันจะทำเป็นรอบๆ ไป จนกว่าจะเจอ ถ้าเจอก็จะเอาอันแรกออกมาเลย
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/86c62a28-4310-49d5-8ea1-bd2a433e47c9)
 
