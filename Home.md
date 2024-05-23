@@ -80,8 +80,15 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - Instruction : [Project7 Instruction](Project-7-Search)
 
 ## Project 8 Pushing the Array
+สมมติว่าเรากำลังทำการสร้างระบบร้านค้า เรามี Product และเรากำลังสร้างรถเข็น (Cart) เพื่อเก็บ Product เอาไว้ซื้อของ
 ### Instruction and Code
 - Instruction : [Project8 Instruction](Project-8-Array-of-Carts)
+
+## Project 9 More Complex Data Structure 
+นำ Product ที่อยู่ในรถเข็นมาสร้างเป็น Order แล้วเก็บไว้ใน Database
+### Instruction and Code
+- Instruction : [Project9 Instruction](Project-9-More-Complex-Data-Strcuture)
+
 ## Project 12 Basic React Context
 
 ## Project 13 Integrate Redux to React
