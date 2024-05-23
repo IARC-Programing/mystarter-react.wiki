@@ -8,14 +8,14 @@ const [cart,setCart] = useState([])
      <Button
        size="sm"
        color="primary"
-                      onClick={() => {
-                        cart.push(each)
-                        setCart(cart)
-                        console.log(cart)
-                      }}
-                    >
-                      เพิ่ม
-                    </Button>
+       onClick={() => {
+          cart.push(each)
+          setCart(cart)
+          console.log(cart)
+         }}
+         >
+          เพิ่ม
+      </Button>
 ```
 3. สร้างลิสต์ของสินค้าที่อยู่ในตะกร้าและสร้างปุ่มลบ โดยเราจะเอา Index ออกมาด้วย
 ```jsx
@@ -31,14 +31,13 @@ const [cart,setCart] = useState([])
           ))}
         </div>
 ```
-4. ลองสร้างฟังก์ชันจากการลบ โดยปกติ เราจะเอา Index ของ Array มาใช้ในการลบ โดยเราจะใช้ฟังก์ชัน splice ในการดึงข้อมูลใน index ใด index หนึ่งออกจาก Array [Document ของ Splice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice)
+4. ลองสร้างฟังก์ชันจากการลบ โดยปกติ เราจะเอา Index ของ Array มาใช้ในการลบ โดยเราจะใช้ฟังก์ชัน splice ในการดึงข้อมูลใน index ใด index หนึ่งออกจาก Array [Document ของ Splice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) โดยเราจะลบจาก Index ตัวนั้น และลบไป 1 ตัว
 ```jsx
-<Button color="danger" onClick={() => {
+<Button  onClick={() => {
 cart.splice(index, 1);
 setCart(cart);
 console.log(cart);
-
 }}>
-                ลบ
-              </Button>
+        ลบ
+  </Button>
 ```
