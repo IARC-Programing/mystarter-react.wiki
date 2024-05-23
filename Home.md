@@ -79,7 +79,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 - Instruction : [Project7 Instruction](Project-7-Search)
 
-## Project 8 Create Array Carts
+## Project 8 Pushing the Array
 ### Instruction and Code
 - Instruction : [Project8 Instruction](Project-8-Array-of-Carts)
 ## Project 12 Basic React Context
