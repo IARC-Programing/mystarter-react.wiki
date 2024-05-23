@@ -121,6 +121,7 @@ router.use('/order', orderRouter);
 2. เขียน Function `handlePurchase` เพื่อส่งข้อมูลผ่าน POST API ไปยัง Backend โดยลองดูให้ key ของเราที่เราจะ POST เข้าไปตรงกับใน Schema ของ Backend เช่น ใน Backend ใช้ products เก็บ Array เราก็ต้องทำอย่างนั้น
 <details>
   <summary>เฉลย</summary>
+
 ```jsx
 const handlePurchase = () => {
     axios
@@ -142,6 +143,7 @@ const handlePurchase = () => {
 <details>
   <summary>เฉลย</summary>
 ในส่วนของ Backend สามารถที่จะเพิ่มโมเดลได้ตามต้องการ ตัวอย่างไอเดียเข่น
+
 ```js
 const Order = new mongoose.Schema(
   {
@@ -160,7 +162,9 @@ const Order = new mongoose.Schema(
   },
 );
 ```
+
 ส่วนใน Frontend อาจจะใช้ react-hook-form มาช่วยอีกทีได้
+
 ```jsx
    //ส่วนเดิมของโปรแกรม
   import { useForm,Controller } from 'react-hook-form'
@@ -181,8 +185,55 @@ const Order = new mongoose.Schema(
         alert(`Error ${err}`)
       })
   }
+  ```
+
+ในส่วนของ UI ใน OnClick เอามาใช้ในการ Handle Submit แทน
 
 ```
-ในส่วนของ UI
-
+ <div>สินค้าในตะกร้า</div>
+          {_.map(cart, (each, index) => (
+            <div>
+              {each?.product?.name} ปริมาณ {each?.quantity}
+              <Button
+                color="danger"
+                onClick={() => {
+                  cart.splice(index, 1)
+                  setCart(cart)
+                  setRerender(!rerender)
+                }}
+              >
+                ลบ
+              </Button>
+            </div>
+          ))}
+          <Controller
+            control={control}
+            name="customer_name"
+            render={({ field }) => <Input {...field} placeholder="ชื่อลูกค้า" />}
+          />
+          <Button onClick={handleSubmit(handlePurchase)}>สั่งซื้อ</Button>
+        </div>
+```
 </details>
+
+4. ทดลองการสร้างหน้ารายการออเดอร์ ซึ่งมีรายการออเดอร์ต่างๆ แสดงอยู่
+5. ทดลองทำหน้าแสดง Detail ของแต่ละออเดอร์ ซึ่งมีการแสดงว่าในแต่ละออเดอร์นั้น มีสินค้าอะไรบ้าง เท่าไหร่บ้าง โดยสามารถใช้การ populate ใน database ใน Backend เพื่อให้ระบบดึงข้อมูลต่าง ๆ ออกมาได้ ไม่ได้ออกมาเพียง ID
+<details>
+ <summary>เฉลย</summary>
+ใน backend route สำหรับ get one สามารถ populate ตามนี้ได้ 
+```js
+router.get('/:id', async (req, res) => {
+  try {
+    const result = await Order.findById(req.params.id).populate(
+      'products.product',
+    );
+    res.status(200).json(result);
+  } catch (error) {
+    res.status(404).json({ err: error });
+  }
+});
+```
+</details>
+
+## Challenging Problem
+ทดลองทำการใส่ Attribute คงเหลือ หรือ ปริมาณ ใน Model ของ Product ที่เราสร้างไว้ต่างแต่แรก โดยอาจจะใช้คำว่า remain, quantity, amount หรือคำอื่นที่สื่อความหมายได้ แล้วเราก็จะสามารถมาแก้ Product เพื่อที่จะอัพเดทประมาณคงคลังได้ โจทย์ในข้อนี้คือ ลองให้เมื่อมีการสร้าง Order แล้ว Backend ของเรา ไปทำการลดจำนวนคงเหลือของ Product ชิ้นนี้ใน Model ของ Product ด้วย และถ้าเป็นไปได้ กรณีสินค้าไหนปริมาณในคลังเหลือ 0 ให้กำหนดให้ปุ่มเพิ่มลงตะกร้าของสินค้าชนิดนั้น ไม่สามารถกดได้
