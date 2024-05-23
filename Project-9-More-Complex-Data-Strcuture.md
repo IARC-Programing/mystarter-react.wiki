@@ -105,3 +105,17 @@ module.exports = router;
 router.use('/order', orderRouter);
 ```
 4. ทดสอบการเรียน API อาจผ่านทาง Postman หรือ อื่นๆ ว่า API สามารถทำงานได้ถูกต้อง
+
+## การสร้าง Order จาก Frontend
+ในหน้าของ Frontend ทำการสร้างปุ่มสำหรับการสร้าง Order จากสินค้าใน Cart
+
+1. สร้างปุ่ม ซื้อสินค้า ขึ้นมา จากนั้นเมื่อกดปุ่ม สร้างฟังก์ชันสำหรับการโยน Payload ไปยัง Backend
+ในส่วนของฟังก์ชันก่อน Return
+```jsx
+  const handlePurchase = () => {}
+```
+ในส่วนของ UI
+```jsx
+  <Button onClick={() => handlePurchase()}>สั่งซื้อ</Button>
+```
+2. เขียน Function `handlePurchase` เพื่อส่งข้อมูลผ่าน POST API ไปยัง Backend
