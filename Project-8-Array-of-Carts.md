@@ -174,3 +174,26 @@ const [cart,setCart] = useState([])
       เพิ่ม
     </Button>
 ``` 
+6. แต่มันจะยังไม่เปลี่ยน เราจะต้องไปหา Index ว่า Product ที่เราเอามานี้มันอยู่ใน Index ไหน แล้วเปลี่ยนข้อมูล Index นั้น ด้วย `selectedProduct` ตัวใหม่ โดยเราจะใช้การหา Index โดยใช้ findIndex
+```jsx
+    <Button
+      size="sm"
+     color="primary"
+     onClick={() => {
+         const selectedProduct = _.find(cart, eachProductInCard => eachProductInCard?.product?._id === each?._id)
+         const selectedProductIndex = _.findIndex(cart, eachProductInCard => eachProductInCard?.product?._id === each?._id)
+         if (selectedProduct ){
+          selectedProduct.quantity = selectedProduct.quantity + 1
+           cart[selectedProductIndex] = selectedProduct
+         }
+         else {
+          cart.push({ product:each,quantity:1 })
+         }
+          
+          setCart(cart)
+          console.log(cart)
+          setRerender(!rerender)
+  }}>
+      เพิ่ม
+    </Button>
+``` 
