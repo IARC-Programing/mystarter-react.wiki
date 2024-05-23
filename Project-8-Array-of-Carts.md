@@ -153,3 +153,24 @@ const [cart,setCart] = useState([])
 ในการใช้ Find มันจะทำเป็นรอบๆ ไป จนกว่าจะเจอ ถ้าเจอก็จะเอาอันแรกออกมาเลย
 ![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/86c62a28-4310-49d5-8ea1-bd2a433e47c9)
 
+5. ถ้าเจอ ให้เปลี่ยนค่าปริมาณเป็น quantity เดิม บวกด้วย 1 ถ้าไม่เจอก็ให้เป็นไปตาม Flow เดิมของมัน
+```jsx
+    <Button
+      size="sm"
+     color="primary"
+     onClick={() => {
+         const selectedProduct = _.find(cart, eachProductInCard => eachProductInCard?.product?._id === each?._id)
+         if (selectedProduct ){
+          selectedProduct.quantity = selectedProduct.quantity + 1
+         }
+         else {
+          cart.push({ product:each,quantity:1 })
+         }
+          
+          setCart(cart)
+          console.log(cart)
+          setRerender(!rerender)
+  }}>
+      เพิ่ม
+    </Button>
+``` 
