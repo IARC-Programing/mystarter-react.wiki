@@ -45,4 +45,77 @@ Order เดิม
 ได้ออเดอร์ที่มี User อยู่ด้วย
 ![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/29f36eac-ee72-4399-9123-87bfc837498d)
 
+## เริ่มการทำ aggregation pipeline อย่างง่าย
 
+โดย Pipeline แรกที่เราจะทำนั้นคือ Pipeline `$lookup` ซึ่งเป็นการ join ข้อมูลจาก Collection อื่น ๆ มาแสดงผล ในที่นี้เราจะ join ข้อมูลของ User มาแสดงผลใน Order โดยใช้ Field user ใน Order และ \_id ใน User
+
+Pipeline ทั้งหมดของ Mongodb ที่ใช้งานได้ สามารถดูได้ที่ (Aggregate Pipeline Official Reference)[https://www.mongodb.com/docs/manual/reference/operator/aggregation-pipeline/]
+
+1. เข้าไปใน ไฟล์ `order.routes.js` ในโฟลเดอร์ `routes` และเพิ่ม Pipeline เข้าไป โดยสร้างเป็นตัวแปรใหม่ขึ้นมาด้านบนของไฟล์
+
+```js
+const pipeline = [
+  {
+    $lookup: {
+      from: 'users',
+      localField: 'user',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+]
+```
+
+ที่ใช้อยู่นั้นคือ [Pipeline Lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#mongodb-pipeline-pipe.-lookup) ซึ่งจะเป็น Lookup แบบง่าย มันจะมีการกำหนดอยู่ว่า forms คือ Collection ที่เราจะ join มา และ localField คือ Field ของ Collection ที่เราจะ join มา และ foreignField คือ Field ของ Collection ที่เราจะ join มา และ as คือ Field ที่จะเก็บข้อมูลที่ join มา โดยชื่อ collections ใน form จะต้องเป็นพหูพจน์เสมอ (เติม s หรือ es)
+
+2. ทำการเพิ่ม Pipeline ที่เราสร้างขึ้นมาในการ Query ข้อมูล แทนที่เราจะใช้ `Order.find().populate('user')` และเปลี่ยนเป็นการใช้ `Order.aggregate(pipeline)` ลองรันแล้วดูผลลัพธ์ที่ได้
+
+```js
+router.get('/', async (req, res) => {
+  try {
+    const orders = await Order.aggregate(pipeline)
+    return res.json(orders)
+  } catch (error) {
+    return res.status(500).json({ error: error.message })
+  }
+})
+```
+
+![ครั้งแรกกับการใช้ Aggregate](find-with-aggregate.png)
+
+3. เราจะเห็นว่าข้อมูลของ User ถูก join มาแล้ว แต่ข้อมูลของ User ถูกเก็บไว้ใน Array ทำให้เราต้องเข้าไปเลือกข้อมูลใน Array อีกที ซึ่งเราจะทำการแก้ไข Pipeline ให้เป็นแบบนี้
+
+```js
+const pipeline = [
+  {
+    $lookup: {
+      from: 'users',
+      localField: 'user',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+  {
+    $set: {
+      user: { $arrayElemAt: ['$user', 0] },
+    },
+  },
+]
+```
+
+สำหรับการ set มีความหมายตามตัว คือ เราจะ set ค่าของ user ให้เป็นค่าของ user ใน Array ที่เรา join มา โดยใช้ `$arrayElemAt` ซึ่งเป็นการเลือกข้อมูลใน Array โดยใช้ Index ของ Array นั้น ๆ ในที่นี้เราใช้ 0 คือ Index แรก และเราจะได้ผลลัพธ์ที่ดีขึ้น
+
+4. เพื่อให้ได้ข้อมูลอยู่ใน Rows เหมือนเดิม เราจะปรับการ Return ออกเป็น
+
+```js
+router.get('/', async (req, res) => {
+  try {
+    const orders = await Order.aggregate(pipeline)
+    return res.json({ rows: orders })
+  } catch (error) {
+    return res.status(500).json({ error: error.message })
+  }
+})
+```
+
+จะเห็นว่าเราก็จะสามารถ Lookup ข้อมูลในเบื้องต้นได้แล้ว
