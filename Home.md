@@ -6,8 +6,8 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ### Instruction and Code
 
-- Instruction:  [Project-1-Familiar-With-React-Instruction](Project-1-Familiar-With-React-Instruction)
-- Code ตัวอย่าง: ในโฟลเดอร์ [01-faimiliar-with-react](https://github.com/IARC-Programing/mystarter-react/01-familar-with-react) 
+- Instruction: [Project-1-Familiar-With-React-Instruction](Project-1-Familiar-With-React-Instruction)
+- Code ตัวอย่าง: ในโฟลเดอร์ [01-faimiliar-with-react](https://github.com/IARC-Programing/mystarter-react/01-familar-with-react)
 
 ### Information
 
@@ -21,7 +21,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 
 - Instruction: [Project-2-Instruction-Tailwind-CSS](Project-2-Instruction-Tailwind-CSS,-Component-and-Layouting)
-- Code ตัวอย่าง: ในโฟลเดอร์ [02-tailwind](https://github.com/IARC-Programing/mystarter-react/02-tailwind) 
+- Code ตัวอย่าง: ในโฟลเดอร์ [02-tailwind](https://github.com/IARC-Programing/mystarter-react/02-tailwind)
 
 ### Information
 
@@ -38,7 +38,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 
 - Instruction: [Project-3-Instruction-HookAndAPI](Project-3-Instruction-HookAndAPI)
-- Code ตัวอย่าง: ในโฟลเดอร์ [03-hook](https://github.com/IARC-Programing/mystarter-react/03-hook) 
+- Code ตัวอย่าง: ในโฟลเดอร์ [03-hook](https://github.com/IARC-Programing/mystarter-react/03-hook)
 
 ### Information
 
@@ -52,8 +52,9 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ## Project 4 Create Basic Express Backend
 
 ### Instruction and Code
+
 - Instruction : [Project-4-Instruction](Project-4-Instruction-Basic-Express-Backend)
-- Code ตัวอย่าง: ในโฟลเดอร์ [04-express-backend](https://github.com/IARC-Programing/mystarter-react/04-express-backend) 
+- Code ตัวอย่าง: ในโฟลเดอร์ [04-express-backend](https://github.com/IARC-Programing/mystarter-react/04-express-backend)
 
 ### Information
 
@@ -64,32 +65,49 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - [Download MongoDB Community Server](https://www.mongodb.com/try/download/community)
 - [ExpressJS Official Doc](https://expressjs.com/)
 
-
 ## Project 5 Frontend Backend Integration
 
 ### Instruction and Code
+
 - Instruction : [Project5 Instruction](Project-5-Frontend-Backend-Integration)
 - ในโฟลเดอร์ [05-front-back-integrate](https://github.com/IARC-Programing/mystarter-react/05-front-back-integrate/)
 
 ## Project 6 Routing With React Router
+
 ### Instruction and Code
+
 - Instruction : [Project6 Instruction](Project-6-Routing)
 - ในโฟลเดอร์ [06-routing](https://github.com/IARC-Programing/mystarter-react/06-Routing/)
+
 ## Project 7 Search with react
+
 ### Instruction and Code
+
 - Instruction : [Project7 Instruction](Project-7-Search)
 
 ## Project 8 Pushing the Array
+
 สมมติว่าเรากำลังทำการสร้างระบบร้านค้า เรามี Product และเรากำลังสร้างรถเข็น (Cart) เพื่อเก็บ Product เอาไว้ซื้อของ
+
 ### Instruction and Code
+
 - Instruction : [Project8 Instruction](Project-8-Array-of-Carts)
 
-## Project 9 More Complex Data Structure 
+## Project 9 More Complex Data Structure
+
 นำ Product ที่อยู่ในรถเข็นมาสร้างเป็น Order แล้วเก็บไว้ใน Database
+
 ### Instruction and Code
+
 - Instruction : [Project9 Instruction](Project-9-More-Complex-Data-Strcuture)
 
 ## Project 10 Basic MongoDB Aggregation Pipeline
+
+การเปลี่ยนการ Query แบบการ Find แล้ว Populate มาเป็นการใช้ Aggregation Pipeline แทน
+
+### Instruction and Code
+
+- Instruction : [Project10 Instruction](Project-10-Basic-Mongo-Pipeline.md)
 
 ## Project 11 Create Pagination
 
@@ -118,7 +136,6 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ## Project 23 Basic Deployment and Container Deployment
 
 ## Project 24 Workflow Deployment and CI/CD
-
 
 <hr/>
 With 💖, Create at 2022-24 from Intelligent Automation Research Center & Intelligent Automation Engineering Center
