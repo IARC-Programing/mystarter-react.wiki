@@ -108,6 +108,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 ### Instruction and Code
 
 - Instruction : [Project10 Instruction](Project-10-Basic-Mongo-Pipeline)
+- Code ตัวอย่าง : [โฟลเดอร์ 10-Aggregation-Pipeline](https://github.com/IARC-Programing/mystarter-react/tree/main/10-Aggregation-Pipeline)
 
 ## Project 11 Create Pagination
 
