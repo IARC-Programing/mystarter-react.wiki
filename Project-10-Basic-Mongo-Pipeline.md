@@ -81,7 +81,8 @@ router.get('/', async (req, res) => {
 })
 ```
 
-![ครั้งแรกกับการใช้ Aggregate](find-with-aggregate.png)
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/060a82f0-bb57-4ea3-af25-0d59a1afb0bc)
+
 
 3. เราจะเห็นว่าข้อมูลของ User ถูก join มาแล้ว แต่ข้อมูลของ User ถูกเก็บไว้ใน Array ทำให้เราต้องเข้าไปเลือกข้อมูลใน Array อีกที ซึ่งเราจะทำการแก้ไข Pipeline ให้เป็นแบบนี้
 
