@@ -35,3 +35,14 @@ module.exports = mongoose.model('Order', Order)
 ```
 
 2. ทำการแก้ไข Order หรือ สร้าง Order ใหม่ให้มี user ด้วย (จะทำบน UI ให้สมจริงก็ได้ แต่ในบทความนี้เราจะใช้ Postman ในการทดสอบ)
+
+Order เดิม
+![Order เดิม](https://github.com/IARC-Programing/mystarter-react/assets/32357242/dd9d5d02-b97b-457f-a8d2-f1086eefb6ec)
+
+ทำการแก้ไข
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/17ba3d9f-7d07-4f69-b78a-ce48d610176d)
+
+ได้ออเดอร์ที่มี User อยู่ด้วย
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/29f36eac-ee72-4399-9123-87bfc837498d)
+
+
