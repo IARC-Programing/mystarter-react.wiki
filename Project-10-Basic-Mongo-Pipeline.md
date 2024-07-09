@@ -154,8 +154,7 @@ const pipeline = [
 
 เนื่องจากเราเก็บ id ไว้ที่ `products.product` เราเลยต้องไป Lookup จากตรงนั้น โดยเราจะไม่ไปวางไว้ที่ `products` เพราะมันจะทับของเดิม แต่เราไปวางที่ใหม่แทน ตั้งชื่อว่า `product_array` ลองรันโปรแกรมดู จะเห็นว่าค่าที่ได้ยังใช้งานไม่ได้ เพราะว่า `product_array` ตัวใหม่นี้ ไม่ได้มี field ของ quantity อยู่ด้วย
 
-วางรูปภาพ
-
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/846998bb-5a11-4695-9a08-1de5c2409ecd)
 ดังนั้นเราจะทำการ Merge สิ่งที่ได้มากับ `products` เดิมให้เข้าด้วยกัน
 
 2. เราจะทำการ Merge ข้อมูลของ `product_array` กับ `products` โดยใช้ `$map` และ `$mergeObjects` โดยการ [Map](https://www.mongodb.com/docs/v3.0/reference/operator/aggregation/map/) คือการวนรอบข้อมูลใน Array และ MergeObjects คือการ Merge ข้อมูลของ Object ทั้ง 2 ออกมาเป็น Object ใหม่ โดยในที่นี้เราจะ Map เข้าไปใน โดย Map ไม่ใช่ Pipeline แต่เป็น Operator ของ Aggregation และเราจะใช้ `$map` ต่อจาก Lookup เดิมไม่ได้ เราจะต้องใช้ การ `$addFields` เพื่อเพิ่ม Field ใหม่ แต่ใช้ชื่อเดิม แล้ว field นั้นแทนที่ใช้ค่าเดิม ก็ไปใช้ค่าที่ได้จาก map แทน
@@ -199,7 +198,7 @@ const pipeline = [
 
 หลักการตรงนี้คือ เราจะวนใน `products` โดยระหว่างการวน product แต่ละตัวข้างในจะเป็น `inside_product` และเราจะใส่ผลเข้าไปข้างใน `in`
 
-![alt text](image-1.png)
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/a39f3d0f-4b57-4c73-8bc3-9c228aef8fa1)
 
 จะเห็นว่าข้างใน products เราจะเป็น Array ของเลข 1 หมดเลย เพราะเราใส่ `in` เป็น 1 แต่เราไม่ได้ต้องการให้เป็นอย่างนั้น
 
@@ -241,6 +240,10 @@ const pipeline = [
 โดยเราจะใช้ `$arrayElemAt` เพื่อเลือกข้อมูลใน Array ที่ Element ใด Element หนึ่ง โดยใช้ `$indexOfArray` เพื่อหา Index ของข้อมูลใน Array นั้น ๆ โดยใช้ `_id` เป็น Key และเราจะได้ข้อมูลที่ Merge แล้ว
 
 ท้ายที่สุดผลจะออกมาเป็นแบบนี้
+
+
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/595a41a7-c848-435a-ad2b-287f38fccd2b)
+
 
 4. เนื่องจากเราไม่ได้ใช้งานข้อมูลใน `product_array` เราจะใช้ pipeline อีกตัวหนึ่งขื่อ `$project` เพื่อลบ Field ที่เราไม่ต้องการออกไป
 
