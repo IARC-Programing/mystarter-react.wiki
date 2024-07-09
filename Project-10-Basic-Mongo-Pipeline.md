@@ -356,6 +356,7 @@ router.get('/:id', async (req, res) => {
 ```js
 const mongoose = require('mongoose')
 ```
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/148f2274-21df-4d2c-96e4-6bfcf8e057be)
 
 3. ลองเรียกใช้ Route ของ Find One จะพบว่าข้อมูลจะออกมา แต่ออกมาในรูปของ Array โดยมีแค่ Element เดียว ดงันั้น เราจะเปลี่ยนใหม่ให้ return เฉพาะ array ที่ 0
 
@@ -383,6 +384,8 @@ const findOnePipeline = (id) => [
   ...pipeline,
 ]
 ```
+![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/a0bb3bb3-577c-465f-ab39-aa2b27bfc785)
+
 
 ในที่สุด เราก็จะได้ Pipeline ที่สามารถใช้งานได้ทั้ง Find All และ Find One แล้ว
 
