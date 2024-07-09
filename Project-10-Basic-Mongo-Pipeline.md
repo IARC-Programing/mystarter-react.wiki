@@ -241,9 +241,7 @@ const pipeline = [
 
 ท้ายที่สุดผลจะออกมาเป็นแบบนี้
 
-
 ![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/595a41a7-c848-435a-ad2b-287f38fccd2b)
-
 
 4. เนื่องจากเราไม่ได้ใช้งานข้อมูลใน `product_array` เราจะใช้ pipeline อีกตัวหนึ่งขื่อ `$project` เพื่อลบ Field ที่เราไม่ต้องการออกไป
 
@@ -321,9 +319,72 @@ const pipeline = [
 
 ก็จะเป็นการทำ Pipeline เบื้องต้น
 
-## ขั้นตอนต่อไป
+## การทำ Pipeline สำหรับการ Find One
 
-ทดลองนำ Aggregation มาใช้ในการ Find One
+หลังจากที่เราทำ Pipeline สำหรัย Find All มาแล้ว เราจะมาสร้าง Pipeline สำหรับ Find One
+
+1. สร้าง findOnePipeline ขึ้นมา เราจะใช้ pipeline ที่ชื่อว่า `$match` เพื่อใช้ในการกรองเฉพาะตัวที่ ID เหมือนกัน
+
+```js
+const findOnePipeline = (id) => [
+  {
+    $match: {
+      _id: new mongoose.Types.ObjectId(id),
+    },
+  },
+]
+```
+
+จะเห็นว่าเราเขียนต่างกับ pipeline ด้านบน เนื่องจากเราจะทำเป็น function (arrow function) ไม่ได้เขียนเป็นค่าคงที่แบบ pipeline ด้านบน แล้วมีการส่งค่า id มาด้วย แล้วใช้ `$match` ซึ่งมีความหมายตามตัวคือใช้ในการกรองข้อมูลที่ตรงกับเงื่อนไขที่กำหนด เช่นในข้อนี้คือ กรองที่ `_id` เท่ากับ id ที่ส่งมา แต่เราต้องทำให้มันอยู่ใน type ของ Object ID ด้วย
+
+2. ปรับการ findOne จากการใช้ `Order.findById().populate('user').populate('products.product')` ให้เป็นการใช้ `Order.aggregate(findOnePipeline())`
+
+```js
+router.get('/:id', async (req, res) => {
+  console.log('Find All Order')
+  try {
+    const result = await Order.aggregate(findOnePipeline(req?.params?.id))
+    res.json(result)
+  } catch (error) {
+    res.status(404).json({ err: error })
+  }
+})
+```
+
+อย่าลืม import mongoose ข้างบนของไฟล์
+
+```js
+const mongoose = require('mongoose')
+```
+
+3. ลองเรียกใช้ Route ของ Find One จะพบว่าข้อมูลจะออกมา แต่ออกมาในรูปของ Array โดยมีแค่ Element เดียว ดงันั้น เราจะเปลี่ยนใหม่ให้ return เฉพาะ array ที่ 0
+
+```js
+router.get('/:id', async (req, res) => {
+  console.log('Find All Order')
+  try {
+    const result = await Order.aggregate(findOnePipeline(req?.params?.id))
+    res.json(result?.[0])
+  } catch (error) {
+    res.status(404).json({ err: error })
+  }
+})
+```
+
+4. จะเห็นว่า Pipeline สำหรับ Find One ก็ทำงานได้แล้ว แต่ยังไม่ได้มีข้อมูลที่เรา Lookup มา ดังนั้นเราจะต่อ Pipeline สำหรับ Findone นี้ กับ pipeline เดิม โดยการ Spread Array
+
+```js
+const findOnePipeline = (id) => [
+  {
+    $match: {
+      _id: new mongoose.Types.ObjectId(id),
+    },
+  },
+  ...pipeline,
+]
+```
+
+ในที่สุด เราก็จะได้ Pipeline ที่สามารถใช้งานได้ทั้ง Find All และ Find One แล้ว
 
 # สรุป
 
