@@ -49,7 +49,7 @@ Order เดิม
 
 โดย Pipeline แรกที่เราจะทำนั้นคือ Pipeline `$lookup` ซึ่งเป็นการ join ข้อมูลจาก Collection อื่น ๆ มาแสดงผล ในที่นี้เราจะ join ข้อมูลของ User มาแสดงผลใน Order โดยใช้ Field user ใน Order และ \_id ใน User
 
-Pipeline ทั้งหมดของ Mongodb ที่ใช้งานได้ สามารถดูได้ที่ (Aggregate Pipeline Official Reference)[https://www.mongodb.com/docs/manual/reference/operator/aggregation-pipeline/]
+Pipeline ทั้งหมดของ Mongodb ที่ใช้งานได้ สามารถดูได้ที่ [Aggregate Pipeline Official Reference](https://www.mongodb.com/docs/manual/reference/operator/aggregation-pipeline/)
 
 1. เข้าไปใน ไฟล์ `order.routes.js` ในโฟลเดอร์ `routes` และเพิ่ม Pipeline เข้าไป โดยสร้างเป็นตัวแปรใหม่ขึ้นมาด้านบนของไฟล์
 
@@ -82,7 +82,6 @@ router.get('/', async (req, res) => {
 ```
 
 ![image](https://github.com/IARC-Programing/mystarter-react/assets/32357242/060a82f0-bb57-4ea3-af25-0d59a1afb0bc)
-
 
 3. เราจะเห็นว่าข้อมูลของ User ถูก join มาแล้ว แต่ข้อมูลของ User ถูกเก็บไว้ใน Array ทำให้เราต้องเข้าไปเลือกข้อมูลใน Array อีกที ซึ่งเราจะทำการแก้ไข Pipeline ให้เป็นแบบนี้
 
@@ -120,3 +119,211 @@ router.get('/', async (req, res) => {
 ```
 
 จะเห็นว่าเราก็จะสามารถ Lookup ข้อมูลในเบื้องต้นได้แล้ว
+
+## การใช้ Lookup ที่ซับซ้อนขึ้น
+
+เมื่อสักครู่ได้มีการทำ Lookup แบบธรรมดาไปแล้ว แต่เรายังมีอีกอย่างที่เรายังไม่ได้ Lookup นั่นก็คือ การ Lookup ข้อมูลที่มี Array อยู่ ซึ่งในที่นี้เราจะทำการ Lookup ข้อมูลของ Product ที่อยู่ใน Array ของ Order โดยใช้ Field products ใน Order และ \_id ใน Product
+
+1. เราจะเพิ่มการ Lookup ข้อมูลของ Product ทั้ง Array ออกมาก่อน
+
+```js
+const pipeline = [
+  {
+    $lookup: {
+      from: 'users',
+      localField: 'user',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+  {
+    $set: {
+      user: { $arrayElemAt: ['$user', 0] },
+    },
+  },
+  {
+    $lookup: {
+      from: 'products',
+      localField: 'products.product',
+      foreignField: '_id',
+      as: 'product_array',
+    },
+  },
+]
+```
+
+เนื่องจากเราเก็บ id ไว้ที่ `products.product` เราเลยต้องไป Lookup จากตรงนั้น โดยเราจะไม่ไปวางไว้ที่ `products` เพราะมันจะทับของเดิม แต่เราไปวางที่ใหม่แทน ตั้งชื่อว่า `product_array` ลองรันโปรแกรมดู จะเห็นว่าค่าที่ได้ยังใช้งานไม่ได้ เพราะว่า `product_array` ตัวใหม่นี้ ไม่ได้มี field ของ quantity อยู่ด้วย
+
+วางรูปภาพ
+
+ดังนั้นเราจะทำการ Merge สิ่งที่ได้มากับ `products` เดิมให้เข้าด้วยกัน
+
+2. เราจะทำการ Merge ข้อมูลของ `product_array` กับ `products` โดยใช้ `$map` และ `$mergeObjects` โดยการ [Map](https://www.mongodb.com/docs/v3.0/reference/operator/aggregation/map/) คือการวนรอบข้อมูลใน Array และ MergeObjects คือการ Merge ข้อมูลของ Object ทั้ง 2 ออกมาเป็น Object ใหม่ โดยในที่นี้เราจะ Map เข้าไปใน โดย Map ไม่ใช่ Pipeline แต่เป็น Operator ของ Aggregation และเราจะใช้ `$map` ต่อจาก Lookup เดิมไม่ได้ เราจะต้องใช้ การ `$addFields` เพื่อเพิ่ม Field ใหม่ แต่ใช้ชื่อเดิม แล้ว field นั้นแทนที่ใช้ค่าเดิม ก็ไปใช้ค่าที่ได้จาก map แทน
+
+```js
+const pipeline = [
+  {
+    $lookup: {
+      from: 'users',
+      localField: 'user',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+  {
+    $set: {
+      user: { $arrayElemAt: ['$user', 0] },
+    },
+  },
+  {
+    $lookup: {
+      from: 'products',
+      localField: 'products.product',
+      foreignField: '_id',
+      as: 'product_array',
+    },
+  },
+  {
+    $addFields: {
+      products: {
+        $map: {
+          input: '$products',
+          as: 'inside_product',
+          in: 1,
+        },
+      },
+    },
+  },
+]
+```
+
+หลักการตรงนี้คือ เราจะวนใน `products` โดยระหว่างการวน product แต่ละตัวข้างในจะเป็น `inside_product` และเราจะใส่ผลเข้าไปข้างใน `in`
+
+![alt text](image-1.png)
+
+จะเห็นว่าข้างใน products เราจะเป็น Array ของเลข 1 หมดเลย เพราะเราใส่ `in` เป็น 1 แต่เราไม่ได้ต้องการให้เป็นอย่างนั้น
+
+3. ในการใส่ข้อมูลเข้าไปใน `in` เราจะใช้ `$mergeObjects` โดยเราจะ Merge ข้อมูลของ `inside_product` กับ `product_array` โดยใช้ `_id` เป็น Key และเราจะได้ Pipeline ดังนี้
+
+```js
+    {
+    $addFields: {
+      products: {
+        $map: {
+          input: '$products',
+          as: 'inside_product',
+          in: {
+              $mergeObjects: [
+              "$$inside_product",
+              {
+                product: {
+                  $arrayElemAt: [
+                    "$product_array",
+                    {
+                      $indexOfArray: [
+                        "$product_array._id",
+                        "$$inside_product.product",
+                      ],
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+  },
+```
+
+เราจะใช้ mergeObject เป็นการ Merge ระหว่าง 2 Objects นั่นก็คือ `$$inside_product` ที่เป็นค่าเดิม กับข้อมูลของ `product` ที่เรา Lookup มาใน array ของ product array
+
+โดยเราจะใช้ `$arrayElemAt` เพื่อเลือกข้อมูลใน Array ที่ Element ใด Element หนึ่ง โดยใช้ `$indexOfArray` เพื่อหา Index ของข้อมูลใน Array นั้น ๆ โดยใช้ `_id` เป็น Key และเราจะได้ข้อมูลที่ Merge แล้ว
+
+ท้ายที่สุดผลจะออกมาเป็นแบบนี้
+
+4. เนื่องจากเราไม่ได้ใช้งานข้อมูลใน `product_array` เราจะใช้ pipeline อีกตัวหนึ่งขื่อ `$project` เพื่อลบ Field ที่เราไม่ต้องการออกไป
+
+```js
+    {
+    $project: {
+      product_array: 0,
+    },
+  },
+```
+
+<details>
+   <summary>Pipeline ทั้งหมด</summary>
+
+```js
+const pipeline = [
+  {
+    $lookup: {
+      from: 'users',
+      localField: 'user',
+      foreignField: '_id',
+      as: 'user',
+    },
+  },
+  {
+    $set: {
+      user: { $arrayElemAt: ['$user', 0] },
+    },
+  },
+  {
+    $lookup: {
+      from: 'products',
+      localField: 'products.product',
+      foreignField: '_id',
+      as: 'product_array',
+    },
+  },
+  {
+    $addFields: {
+      products: {
+        $map: {
+          input: '$products',
+          as: 'inside_product',
+          in: {
+            $mergeObjects: [
+              '$$inside_product',
+              {
+                product: {
+                  $arrayElemAt: [
+                    '$product_array',
+                    {
+                      $indexOfArray: [
+                        '$product_array._id',
+                        '$$inside_product.product',
+                      ],
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+  },
+  {
+    $project: {
+      product_array: 0,
+    },
+  },
+]
+```
+
+</details>
+
+ก็จะเป็นการทำ Pipeline เบื้องต้น
+
+## ขั้นตอนต่อไป
+
+ทดลองนำ Aggregation มาใช้ในการ Find One
+
+# สรุป
+
+ในหน้านี้เราได้เรียนรู้เกี่ยวกับการใช้ aggregation pipeline ใน MongoDB เพื่อทำการ join ข้อมูลและจัดการข้อมูลในรูปแบบที่หลากหลายมากขึ้น โดยเราได้เรียนรู้การใช้งานของ Lookup ในการ join ข้อมูลจาก Collection อื่น ๆ และการใช้งานของ Map และ MergeObjects เพื่อจัดการข้อมูลใน Array ของข้อมูล นอกจากนี้ยังมีการสรุป Pipeline ทั้งหมดที่ใช้ในหน้านี้เพื่อให้เข้าใจง่ายขึ้น ท้ายที่สุดเราได้สรุปว่าการใช้ aggregation pipeline จะช่วยให้เราสามารถจัดการข้อมูลได้หลากหลายมากขึ้น และเข้าใจการทำงานของ MongoDB ได้มากขึ้น
+
+_AI Generated Summary_
