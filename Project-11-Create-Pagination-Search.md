@@ -51,3 +51,5 @@ const size = req?.query?.size || 5
 7. ใช้ `page` และ `size` ในการ Query ข้อมูลจาก Database โดยเราใส่ในโปรแกรม Postman ที่ Query Params ใส่ key `page` และ `size` แล้วใส่ค่าตามต้องการลงไป จะพบว่า URL ข้างบนของเราจะเปลี่ยนไปโดยมี `?page=1&size=5` ตามหลัง URL ของเรา สิ่งนี้แหละเราเรียกว่า Query String
 
 8. ลองดูผลลัพธ์ที่ Postman ดูว่าข้อมูลที่ได้มาถูกต้องหรือไม่ แล้วลองดูว่าเมื่อเปลี่ยน page หรือ size แล้ว ข้อมูลเปลี่ยนแปลงหรือไม่
+
+![image](https://github.com/user-attachments/assets/43d77016-8352-47e9-9ff2-06822e1da625)
