@@ -112,7 +112,7 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 
 ## Project 11 Create Pagination and Search Query
 
-- Instruction : [Project 11 Instruction](Project-11-Create-Pagination-Search.md)
+- Instruction : [Project 11 Instruction](Project-11-Create-Pagination-Search)
 - Code ตัวอย่าง : [โฟลเดอร์ 11 Pagination Search](https://github.com/IARC-Programing/mystarter-react/tree/main/11-pagination-search)
 
 ## Project 12 Integrate Redux to React
