@@ -136,4 +136,7 @@ useEffect(() => {
 
 5. ลองดูผลลัพธ์ทีได้มา
 
+![image](https://github.com/user-attachments/assets/06690ce2-7680-45ad-8602-195a5c55d14d)
+
+
 ## การสร้าง Pagination ผ่าน Mongoose ด้วย Aggregate
