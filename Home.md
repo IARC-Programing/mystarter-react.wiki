@@ -116,6 +116,8 @@ Open Intelligent Automation Research Center's Basic React Starter Project. This 
 - Code ตัวอย่าง : [โฟลเดอร์ 11 Pagination Search](https://github.com/IARC-Programing/mystarter-react/tree/main/11-pagination-search)
 
 ## Project 12 Integrate Redux to React
+- Instruction : [Project 12 Instruction](Project-12-Integrate-With-Redux)
+- Code ตัวอย่าง : [โฟลเดอร์ 11 Pagination Search](https://github.com/IARC-Programing/mystarter-react/tree/main/12-integrate-with-redux)
 
 ## Project 13 Full CRUD with React-Redux
 
