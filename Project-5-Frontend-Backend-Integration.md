@@ -1,7 +1,7 @@
 ลองทำการเชื่อมต่อ Frontend กับ Backend ของเราให้ทำงานต่อเนื่องกันได้
 # 5.1 Backend Integration
 ## Display พื้นฐาน
-1. ในหน้าแรก App.js ลองสร้างลิสต์ของผู้ใช้งาน โดยดึงข้อมูลจาก Backend เปลี่ยนการดึงข้อมูลจาก axios ทึ่เคยดึง starwarapi ให้เป็นการดึงไปที่ `/api/user`  ใน backend  เปลี่ยนชื่อสเตทเป็น `users` กับ `setUsers` เพื่อการสื่อความหมายที่ดียิ่งขึ้น เราตั้งของการ return ออกมา เราให้ลิสต์ของค่าอยู่ที่ .rows เราจะปรับโค้ดใน useEffect เป็นดังนี้
+1. ในหน้าแรก App.js ลองสร้างลิสต์ของผู้ใช้งาน โดยดึงข้อมูลจาก Backend เปลี่ยนการดึงข้อมูลจาก axios ทึ่เคยดึง public api ให้เป็นการดึงไปที่ `/api/user`  ใน backend  เปลี่ยนชื่อสเตทเป็น `users` กับ `setUsers` เพื่อการสื่อความหมายที่ดียิ่งขึ้น เราตั้งของการ return ออกมา เราให้ลิสต์ของค่าอยู่ที่ .rows เราจะปรับโค้ดใน useEffect เป็นดังนี้
 ```jsx
 const [users, setUsers] = useState([]);
 
@@ -197,20 +197,20 @@ router.delete("/:id", async (req, res) => {
 ## ใช้ Environment Variable
 เนื่องจากเรามีการเขียน URL หลายครั้ง แล้ว Base URL มันเหมือนกันหมด มีความหมายถึง URL เหมือนกัน เราจะสร้างเป็น Environment Variable เพื่อสะดวกกับการใช้งาน และเราจะเปลี่ยนมันง่ายด้วย 
 
-11. สร้าง .env ไว้ใน root โฟลเดอร์ของ frontend โดยมีข้อจำกัดคือ Environment Variable ของ React จะต้องขึ้นต้นด้วย `REACT_APP` โดยเราจะสร้างว่า REACT_APP_API_URL
+11. สร้าง .env ไว้ใน root โฟลเดอร์ของ frontend โดยมีข้อจำกัดคือ Environment Variable ของ React จะต้องขึ้นต้นด้วย `VITE_` โดยเราจะสร้างว่า VITE_API_URL
 
 ![image](https://user-images.githubusercontent.com/32357242/232961284-a67e5434-f468-4803-82bf-c5a79daf4a89.png)
 
 ```
-REACT_APP_API_URL=http://localhost:3001/api
+VITE_API_URL=http://localhost:3001/api
 ```
-จากนั้นเข้ามาเปลี่ยนโค้ดใน App.js จาก `"http://localhost:3001/api/user"` เป็น  \` ${process.env.REACT_APP_API_URL}/user \` หรือจะใช้ `process.env.REACT_APP_API_URL + '/user'` ก็ได้
+จากนั้นเข้ามาเปลี่ยนโค้ดใน App.js จาก `"http://localhost:3001/api/user"` เป็น  \` ${import.meta.env.VITE_API_URL}/user \` หรือจะใช้ `import.meta.env.VITE_API_URL + '/user'` ก็ได้
 
 ```
   const getAllUser = () => {
     setIsReady(false);
     axios
-      .get(`${process.env.REACT_APP_API_URL}/user`)
+      .get(`${import.meta.env.VITE_API_URL}/user`)
       .then((res) => {
         setUsers(res?.data?.rows);
         setIsReady(true);
@@ -229,7 +229,7 @@ REACT_APP_API_URL=http://localhost:3001/api
   const getAllUser = async () => {
     setIsReady(false);
     try {
-     const res = await axios.get(`${process.env.REACT_APP_API_URL}/user`);
+     const res = await axios.get(`${import.meta.env.VITE_API_URL}/user`);
       setUsers(res?.data?.rows);
         setIsReady(true);
         console.log("User ", res?.data?.rows);
