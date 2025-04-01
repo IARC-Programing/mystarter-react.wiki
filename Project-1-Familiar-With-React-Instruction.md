@@ -1,72 +1,93 @@
 # Familiar With React
 
-ทดลองการใช้งาน React เบื้องต้น เพื่อให้คุ้นเคยกับ React ควรจะใช้ประกอบกับคู่มือหลักที่ [Reactjs.org](https://reactjs.org/docs/introducing-jsx.html) และ [Create React App](https://create-react-app.dev/docs/getting-started)
+Updated 1/4/2025
+
+ทดลองการใช้งาน React เบื้องต้น เพื่อให้คุ้นเคยกับ React ควรจะใช้ประกอบกับคู่มือหลักที่ [React.dev](https://react.dev)
+เดิมที React เป็น Library สำหรับการทำ Single Page App แต่ปัจจุบันตลอดหลายปีที่ผ่านมา React พัฒนามาเป็น App ที่ทั้ง Support Client Side Rendering, Single Page App และ Static Site Generator
+
+ทาง Facebook เองเลิกสนับสนุนการใช้ create-react-app ตั้งแต่ปี 2021 (ใช้ Create React App จะลง Library บางอันลำบากนิดนึง) และแนะนำให้ใช้ Framework ต่างๆ โดยจากการแนะนำของ React เช่น
+
+- Next.js (Out of Box)
+- React Router (Out of Box)
+- Expo (Out of Box)
+- Vite
+- Parcel
+- RSbuild
+
+จริงๆ แล้วก็ยังมี Tools อีกหลายอย่างที่นิยมเช่น Remix, Refine หรือ อื่น ๆ
 
 ### Table of Content
 
-1. [Basic Create React App](#basic-react)
+1. [Basic Create Your First React App](#basic-react)
 2. [Components and Props](#components-and-props)
 3. [การเรียกใช้ Function](#การเรียกใช้ฟังก์ชัน)
 4. [การ Map Array](#mapping-from-array)
 
-![Project Screenshot](https://github.com/IARC-Programing/mystarter-react/raw/main/01-familar-with-react/screenshot.png)
-
 ## Basic React
 
-1. ทดลองสร้าง React App ด้วยตนเอง ด้วยการใช้ create-react-app command ตาม [Document ของ Create-react-app](https://create-react-app.dev/docs/getting-started) แนะนำให้ใช้ตัว npx หรือ `npx create-react-app ....` จากนั้นระบบจะให้ไฟล์ประมาณนี้
+ในบทเรียนนี้เราจะเริ่มสร้างมันเป็น Single Page App ง่ายๆ ก่อน โดยเราจะใช้ [Vite](https://vite.dev/) (วีท) เป็น Build & Development Tools
+Vite ใช้หลักการของ Hot Module Replacement และการเตรียมโค้ดเฉพาะส่วน ทำให้สามารถ Render โค้ดออกมาได้เร็วมากในขณะ Development
+เทียบกับการใช้ create-react-app เดิม โดยหลักการของมันอยู้่ที่นี่ [Why Vite](https://vite.dev/guide/why.html)
 
-   ```
-   my-app/
-     README.md
-     node_modules/
-     package.json
-     public/
-       index.html
-       favicon.ico
-     src/
-       App.css
-       App.js
-       App.test.js
-       index.css
-       index.js
-       logo.svg
-   ```
+1.  ทดลองสร้าง React App ด้วยตนเอง ด้วยการใช้ create-react-app command ตาม [Document ของ Vite](https://vite.dev/guide/) แนะนำให้ใช้ตัว npm หรือ `npm create vite@latest my-app -- --template react` จากนั้นระบบจะให้ไฟล์ประมาณนี้
 
-   เราจะ Focus ไปที่ `src/` เป็นหลัก ในส่วนของ `public/` จะเป็นส่วนของการแสดงผล `node_modules/` เราก็จะไม่ยุ่ง มันเป็นไฟล์จาก Library ต่าง ๆ ที่เราเรียกเข้ามา แล้วตรงนี้มันหนักมาก ควรจะเขียน `.gitignore` โฟลเดอร์ `node_modules ` นี้ไว้
+    ```
+    my-app/
+      public/
+      src/
+      .gitignore
+      .eslint.config.js
+      index.html
+      package.json
+      Readme.md
+      vite.config.js
+    ```
 
-2. ทดลองลง CSS Library ถ้ามีตัวไหนที่ใช้อยู่ ก็ให้ลงตัวที่ตัวเองถนัด ถ้ายังตัวอื่นไม่ได้ แนะนำให้เริ่มที่ [bootstrap](https://getbootstrap.com) ก่อน โดยเปิด Command อีกตัวหนึ่ง ให้เข้ามาที่ Root ของ Project ที่มีอยู่ (ระดับเดียวกันกับ ไฟล์ `package.json`) จากนั้นเริ่มลง โดย
+    เราจะ Focus ไปที่ `src/` เป็นหลัก ในส่วนของ `public/` จะเป็นส่วนของการเก็บ static file เช่นเดียวกันกับ index.html `node_modules/` เราก็จะไม่ยุ่ง มันเป็นไฟล์จาก Library ต่าง ๆ ที่เราเรียกเข้ามา แล้วตรงนี้มันหนักมาก ควรจะเขียน `.gitignore` โฟลเดอร์ `node_modules ` นี้ไว้
 
-   ```
-   npm install bootstrap@next
-   ```
+2.  ทำการ install library
 
-   จากนั้นใน index.js ลบ
+    ```
+    cd my-app
+    npm install
+    ```
 
-   ```
-   import './index.css';
-   ```
+3.  ลองรันโปรแกรม ด้วย `npm run dev` โดยระบบจะไปรันโปรแกรม โดยสามารถไล่ในไฟล์ `package.json` ได้ โดยเข้าไป จะพบว่า ใน scripts จะเขียน
 
-   ออก แล้วเราจะ import ของเราไปแทน แต่เราจะไปทำในไฟล์ App.js แทน
+        ```
+         "scripts": {
+            "dev": "vite",
+            "build": "vite build",
+            "lint": "eslint .",
+            "preview": "vite preview"
+        },
+        ```
 
-3. Import CSS และวาง Layout ใน App.js import CSS ของเราเข้ามา โดยวิธีการ Import , Import Module ยึดวิธีจาก [Style Guideline Import](https://github.com/lvarayut/javascript-style-guide#modules) นี้ โดยนอกจากเราจะ Import Module ทีเ่ป็นไฟล์ js,jsx มาแล้ว เราก็สามารถ import CSS มาได้ด้วย เช่น
+    ถ้าสมมติว่าเรารัน `npm run dev` มันก็จะไปสั่ง `vite dev` อีกที โดยปกติจะขึ้นที่ http://localhost:5173
 
-   ```
-   import 'bootstrap/dist/css/bootstrap.min.css'
-   ```
+4.  หน้าแรกของเราจะรันตามโค้ดที่อยู่ใน `App.jsx` ซึ่งเราสามารถเข้าไปแก้ไขได้ แล้วลองสังเกตุการเปลี่ยนแปลง
 
-   แล้วลองไปเอา Component ใน Document ของ Bootstrap มาวาง เช่น Button ลอง Comment บรรทัด `import 'bootstrap/....'` ไว้แล้วลองเทียบดู แล้ว uncomment กลับมา
+    [Back on Top](#Table-of-Content)
 
-[Back on Top](#Table-of-Content)
+![Initial Screenshot](img/01-1.png)
+
+> [!NOTE]
+> .js กับ .jsx ต่างกันอย่างไร js คือนามสกุลของ JavaScript ส่วน jsx คือ JavaScript XML คือ JavaScript ที่สามารถเขียนไฟล์ออกมาคล้ายๆ xml ได้ ซึ่งมันก็คือ
+> เขียนไฟล์แบบ HTML ได้นั้นเอง หรือ หมายถึง JavaScript ที่สามารถ return ออกมาเป็น HTML ได้นั่นเอง อย่างไฟล์ App.jsx ที่ Return HTML ออกมา
+> จริงๆ แล้วในปัจจุบันใน JavaScript ไม่ว่าเราจะใช้ .js หรือ .jsx มันก็ Return ออกมาเป็น HTML ได้ แต่ถ้าจะแยกระหว่างไฟล์ที่ return Component กับไฟล์ที่เป็น
+> JS เฉยๆ เช่นใน Backend หรืออื่นๆ การใช้ .jsx ก็เป็นวิธีการปฏิบัติที่ดีอีกอันหนึ่ง แต่ไม่บังคับ แต่ใน TypeScript จำเป็นต้องแยก .ts กับ .tsx อย่างชัดเจน ไม่เช่นนั้นมันจะรันไม่ผ่าน
 
 ## Components and Props
 
 ลองดูการใช้ Components กับ Props ประกอบกับ [Component and Props Official Doc](https://reactjs.org/docs/components-and-props.html)
 
-1. ลองสร้างโฟลเดอร์ที่ชื่อว่า Components ขึ้นมา ใน `src/` จากนั้นลองสร้างไฟล์ Topbar.js ขึ้นมาใน `src/Components` แล้วสร้างไฟล์ร่าง ๆ ของ JSX ขึ้นมา ให้มีการ Return เป็น JSX HTML Element ออกไปเช่น
+> [!IMPORTANT]
+> ชื่อ Folder ควรตั้งเป็นตัวเล็กทั้งหมด ส่วนชื่อไฟล์ที่เป็น React Components หรือ React Page ต่างๆ **ควรตั้งเป็นตัวพิมพ์ใหญ่** ใน Windows อาจจะไม่มีปัญหา แต่ใน Linux / Mac อาจจะมีปัญหาเรื่องของ Case Sensitive ได้ เพื่อกันพลาดควรตั้งเป็นตัวพิมพ์ใหญ่ เพราะ ชื่อฟังก์ชันหลักในไฟล์ที่เป็น component **ต้อง** ตั้งขึ้นต้นตัวพิมพ์ใหญ่ ไม่นั้นจะ Error ทันที JS ไม่ได้บังคับให้สองชื่อนี้ต้องเป็นชื่อเดียวกัน เหมือนในภาษา Java หรือ อื่นๆ แต่ทางทีดีควรใช้ชื่อเดียว
+
+1. ลองสร้างโฟลเดอร์ที่ชื่อว่า Components ขึ้นมา ใน `src/` จากนั้นลองสร้างไฟล์ `Topbar.jsx` ขึ้นมาใน `src/components` แล้วสร้างไฟล์ร่าง ๆ ของ JSX ขึ้นมา ให้มีการ Return เป็น JSX HTML Element ออกไปเช่น
 
    ```
-   //src/Components/Topbar.js
-   import React from 'react';
+   //src/components/Topbar.jsx
    export default function Tobbar({}){
        return (<div>
            <h1> Hello This is topbar</h1>
@@ -74,32 +95,34 @@
    }
    ```
 
-   แล้ว Import Component ตัวนี้เข้าไปใน App.js และเรียกใช้ Components นี้ เช่น
+   แล้ว Import Component ตัวนี้เข้าไปใน App.jsx และเรียกใช้ Components นี้ เช่น
 
    ```
-   import React from 'react';
-   import Header from './Components/Topbar'
+   import Header from './components/Topbar'
 
    export default function App(){
        return <div>
            <Header/>
+           ... ส่วนอื่นๆของหน้าแรก
        </div>
    }
    ```
 
-   เวลาเราจะเรียก Component เราจะทำเหมือนกับว่ามันเป็น HTML Tag ใหม่ Tag หนึ่ง ที่มีโครงสร้างมากกว่า Tag ทั่ว ๆ ไป โดยใน JSX อย่าง React ถ้าสมมติว่าไม่มีข้อมูลตรงกลางระหว่าง Tag เราสามารถลดรูปได้ เช่น
+![Initial Screenshot](img/01-2.png)
 
-   ```
-   <div></div>
-   ```
+เวลาเราจะเรียก Component เราจะทำเหมือนกับว่ามันเป็น HTML Tag ใหม่ Tag หนึ่ง ที่มีโครงสร้างมากกว่า Tag ทั่ว ๆ ไป โดยใน JSX อย่าง React ถ้าสมมติว่าไม่มีข้อมูลตรงกลางระหว่าง Tag เราสามารถลดรูปได้ เช่น
 
-   สามารถเปลี่ยนเป็น
+```
+<div></div>
+```
 
-   ```
-   <div/>
-   ```
+สามารถเปลี่ยนเป็น
 
-   ได้ เช่นเดียวกัน สามารถเขียน Header ในแบบ `<Header></Header>` ได้ แต่ไม่เป็นที่นิยม นิยมการเขียนแบบ `<Header/>` มากกว่า บันทึกแล้วลองดูผล
+```
+<div/>
+```
+
+ได้ เช่นเดียวกัน สามารถเขียน Header ในแบบ `<Header></Header>` ได้ แต่ไม่เป็นที่นิยม นิยมการเขียนแบบ `<Header/>` มากกว่า บันทึกแล้วลองดูผล
 
 2. ลองนำ UI Component จาก Bootstrap เช่นพวก Navbar หรือตัวอื่น ๆ มาใส่ใน Header แต่จำไว้เสมอว่าอย่าลืมเปลี่ยน `class` เป็น `className` และทุก Tag ของ HTML มีเปิดแล้วต้องมีปิด ใน HTML ธรรมดา Tag บาทงตัวอาจจะไม่ต้องปิด เช่น `<br>`,`<img>` แต่ใน jsx จำเป็นต้องปิด เช่น `<br/>`,`<img ... />` และจะต้องถูกครอบเสมอ ในการ Return ออกมาเช่น จะต้องออกมาเป็น Component เดียว เช่น
 
@@ -140,22 +163,22 @@
 
 ## การเรียกใช้ฟังก์ชัน
 
-1. ลองสร้าง Components เกี่ยวกับระบบมาสักอันหนึ่ง เช่นในตัวอย่างสร้าง ControlCard.js มา ให้มีปุ่ม หรือ อะไรบางอย่างอยู่ข้างใน รวมถึง การให้มีการรับค่าด้วย เช่น
+1. ลองสร้าง Components เกี่ยวกับระบบมาสักอันหนึ่ง เช่นในตัวอย่างสร้าง ControlCard.jsx มา ให้มีปุ่ม หรือ อะไรบางอย่างอยู่ข้างใน รวมถึง การให้มีการรับค่าด้วย เช่น
 
    ```
    export default function ControlCard({title}){
     return(
        <div>
            <h1> {title} </h1>
-           <button className="btn btn-success">Start</button>
-           <button className="btn btn-warning"> Restart</button>
-           <button className="btn btn-danger">Down</button>
+           <button >Start</button>
+           <button > Restart</button>
+           <button >Down</button>
        </div>
     )
    }
    ```
 
-   แล้วเอา Component นี้มาวางไว้ในหน้า App.js ของเรา
+   แล้วเอา Component นี้มาวางไว้ในหน้า App.jsx ของเรา
 
 2. ทำการสร้างฟังก์ชันขึ้นมาใน Components ของเรา (อยู่ใน export default function ControlCard(){... }) เช่นการสร้าง alert box โดยการสร้างเป็นฟังก์ชันแบบ JavaScript ทั่วไป หรือแบบ Arrow Function ก็ได้ แต่ Arrow Function จะได้รับความนิยมมากกว่า และเป็นวิธีที่ดีกว่า
 
@@ -175,12 +198,13 @@
    }
    ```
 
-   > เลือกแบบใดแบบหนึ่ง ถ้า Copy ไปทั้งสองมันจะมองว่าเป็นอันเดียวกัน แล้วมันจะเอาข้างล่างสุด
+> [!WARNING]
+> เลือกแบบใดแบบหนึ่ง ถ้า Copy ไปทั้งสองมันจะมองว่าเป็นอันเดียวกัน แล้วมันจะเอาข้างล่างสุด
 
 3. ทำการ Trigger การสั่งงานของฟังก์ชันเข้าไปใน HTML Event เช่น สมมติต้องการ ให้ทำตอน onClick ก็ใส่ลงไป โดยใช้ Arrow Function ในการเรียกภายใน เช่น
 
    ```
-    <button className="btn btn-success" onClick={()=>alertStart()}>Start</button>
+    <button  onClick={()=>alertStart()}>Start</button>
    ```
 
    การเรียกผ่าน Arrow Function แบบนี้ทำให้ระบบไม่ได้ทำงานทันทีเมื่อหน้าจอ Render แต่จะทำเมื่อมี event จริง ๆ ในทางกลับกันถ้าหากเราใส่ `onClick={alertStart()}` ฟังก์ชันนี้จะทำงานทันที แม้ว่าจะไม่ได้คลิกก็ตาม อย่างไรก็ดี ถ้าฟังก์ชันนั้นไม่ได้มี parameter เราก็สามารถเรียกในแบบ `onClick={alertStart}` โดยไม่มี () ได้เช่นกัน
@@ -221,9 +245,9 @@ Array เป็นวิธีหนึ่งที่ได้รับคว�
    ```
    return (
        <div>
-       {titleArray.map(eachTitleArray=> (
-           <ControlCard title={eachTitleArray}>
-       ))}
+   {titleArray.map((eachTitleArray) => (
+        <ControlCard title={eachTitleArray} />
+      ))}
        </div>
    )
    ```
@@ -231,3 +255,12 @@ Array เป็นวิธีหนึ่งที่ได้รับคว�
    ลองสังเกตุผลการทดลองดู
 
    [Back on Top](#Table-of-Content)
+
+![Final Screenshot](img/01-3.png)
+
+### Reference
+
+- https://en.wikipedia.org/wiki/JSX_(JavaScript)
+- https://vite.dev/guide/
+- https://react.dev
+- https://react.dev/learn/creating-a-react-app
