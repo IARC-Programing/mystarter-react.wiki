@@ -3,12 +3,11 @@
 - [Home](https://github.com/IARC-Programing/mystarter-react/wiki)
 - [JavaScript General](https://github.com/IARC-Programing/mystarter-react/wiki/Basic-React-JS-General-Guideline)
 - [React General](https://github.com/IARC-Programing/mystarter-react/wiki/Basic-React-JS-General-Guideline)
+- [Style Guideline วิธีการเขียนที่เหมาะสม](https://github.com/lvarayut/javascript-style-guide)
 
 ### Project 1 Familiar with React
 
 - [Project 1 Instruction](https://github.com/IARC-Programing/mystarter-react/wiki/Project-1-Familiar-With-React-Instruction)
-- [Basic React Install and Bootstrap Install](https://github.com/IARC-Programing/mystarter-react/wiki/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%A1-Project-React-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%83%E0%B8%8A%E0%B9%89-Bootstrap)
-- [Components and Props](https://github.com/IARC-Programing/mystarter-react/wiki/Components-and-Props)
 
 ### Project 2 Tailwind CSS, Component and Layouting
 
